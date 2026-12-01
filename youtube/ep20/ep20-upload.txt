@@ -1,31 +1,31 @@
 TITLE
-What's New in LayerCue 0.9.15: Framing
+What's New in LayerCue 0.9.15: Framing, Crop and Fit, and Frame on the Canvas
 
 DESCRIPTION
-LayerCue 0.9.15 brings framing: one picture, and a camera that moves across it. Here it tours Port Alva, a made-up host city, from the old town square to the lighthouse.
-• Add a framing slide: right-click a picture slide, open Framing, and choose Add after this slide. The same picture lands right behind it, and numbered dots show the group.
-• Frame it on the canvas: double-click an empty spot in the editor, scroll to zoom and drag into place. Your AI app can build framing slides for you too.
-• Send it out: go to the next slide and the camera glides from frame to frame. Long jumps pull back first, then move in.
-• Move time and curve: set the move time in the background row and pick smooth, steady, quick start or slow start. The link changes the group together.
-• Circle and soft edges: in Crop and fit, switch the frame to a circle, set its size and soften the edge.
-• Slides in between: text waits until the camera lands, and you can put a video between stops.
-Also new: the crop window opens on its own, frames can lock to 16:9 or 4:3, and videos get soft edges too.
+LayerCue 0.9.15 is out. First, what's new for every picture and video slide, then the big new feature: framing.
+• Crop and fit is now a window of its own: it stays open while you work. Pick a ratio (free, 16:9 or 4:3), set the background blur (stronger by default) and soften the edge.
+• Frame on the canvas: double-click any picture or video slide in the editor, scroll or pinch to zoom, drag into place. The zoom bar snaps to 100% and a small map shows where you are.
+• Framing: one photo, many stops. Right-click a picture slide, Framing, Add after this slide, and frame each stop on the canvas, or let your AI app build them.
+• Send it out and the camera glides from stop to stop. Long jumps pull back first, and text on a stop, like a place name, appears once the camera lands.
+• Go anywhere: click the first slide to pull back to the whole picture, skip straight to any stop, or put a video between stops.
+• Each move has its own time and curve (smooth, steady, quick start, slow start), the link changes the group together, and a circle frame makes a spotlight.
+The demo tours Port Alva, a made-up host city.
 Full list: https://layercue.com/changelog/
 New here? Start with LayerCue from Zero, Episode 1: Meet LayerCue — The Main Window.
-The narration is AI-generated, the city photo is AI-generated (FLUX), and the music is built from GarageBand loops. The city, event and people are fictional.
+The narration is AI-generated, the city photos are AI-generated (FLUX), and the music is built from GarageBand loops. The city, event and people are fictional.
 
 Chapters
 0:00 Intro
-0:05 Add a framing slide
-0:34 Frame it on the canvas
-1:04 Send it out
-1:22 Move time and curve
-1:43 Circle and soft edges
-2:02 Slides in between
-2:19 That's 0.9.15
+0:05 The crop window
+0:45 Frame on the canvas
+1:10 Build a tour
+1:49 Send it out
+2:10 Go anywhere
+2:36 Time, curve and circle
+3:04 That's 0.9.15
 
 TAGS
-LayerCue, LayerCue 0.9.15, what's new, framing, pan and zoom, presentation software, live event, event production, Mac, Windows
+LayerCue, LayerCue 0.9.15, what's new, framing, pan and zoom, crop, presentation software, live event, event production, Mac, Windows
 
 PLAYLIST
 LayerCue from Zero: Run Your First Show
@@ -38,57 +38,57 @@ Upload subtitles/ep20-en.srt (English), ep20-ko.srt (Korean) and ep20-ja.srt (Ja
 ========================================
 
 TITLE
-LayerCue 0.9.15 새 기능: 프레이밍
+LayerCue 0.9.15 새 기능: 프레이밍, 크롭 창, 캔버스에서 틀 맞추기
 
 DESCRIPTION
-LayerCue 0.9.15의 새 기능은 프레이밍이에요. 그림 한 장 위를 카메라가 움직여요. 가상의 개최 도시 Port Alva를 구시가 광장부터 등대까지 둘러봐요.
-• 프레이밍 슬라이드 추가: 그림 슬라이드를 오른쪽 클릭 → Framing → Add after this slide. 같은 그림이 바로 뒤에 생기고, 번호 점이 묶음을 보여 줘요.
-• 캔버스에서 틀 맞추기: 편집기 빈 곳을 두 번 클릭하고, 스크롤로 확대, 끌어서 자리를 맞춰요. AI 앱도 프레이밍 슬라이드를 만들어 줘요.
-• 송출: 다음 슬라이드로 넘기면 카메라가 틀에서 틀로 옮겨 가요. 먼 거리는 물러났다가 다가가요.
-• 이동 시간·곡선: 배경 줄에서 이동 시간을 정하고 부드럽게·일정하게·빨리 출발·천천히 출발 중에 골라요. 링크를 켜면 묶음이 함께 바뀌어요.
-• 원·경계 흐림: Crop and fit에서 틀을 원으로, 크기를 정하고 경계를 부드럽게.
-• 사이에 끼운 슬라이드: 글은 카메라가 도착한 뒤에 나타나고, 명소 사이에 영상을 끼울 수 있어요.
-그 밖에: 크롭 창이 따로 열리고, 틀을 16:9·4:3으로 고정할 수 있고, 영상도 경계를 부드럽게 할 수 있어요.
+LayerCue 0.9.15가 나왔어요. 먼저 모든 그림·영상 슬라이드에 새로 생긴 것, 그다음 큰 새 기능 프레이밍을 소개해요.
+• Crop and fit이 따로 뜨는 창이 되었어요. 열어 둔 채로 작업하고, 비율(자유·16:9·4:3), 배경 흐림(기본이 더 강해짐), 경계 흐림을 정해요.
+• 캔버스에서 틀 맞추기: 편집기에서 그림·영상 슬라이드를 두 번 클릭하고, 스크롤이나 두 손가락으로 확대, 끌어서 자리를 잡아요. 확대 막대는 100%에서 멈추고, 작은 지도가 위치를 알려 줘요.
+• 프레이밍: 사진 한 장, 여러 멈춤. 그림 슬라이드를 오른쪽 클릭 → Framing → Add after this slide, 멈춤마다 캔버스에서 틀을 맞추거나 AI 앱에게 맡겨요.
+• 송출하면 카메라가 멈춤에서 멈춤으로 옮겨 가요. 먼 거리는 물러났다가 다가가고, 지명 같은 글은 카메라가 도착한 뒤에 나타나요.
+• 마음대로 움직이기: 첫 슬라이드를 누르면 사진 전체로 물러나고, 아무 멈춤으로나 바로 가고, 멈춤 사이에 영상을 둘 수 있어요.
+• 이동마다 시간과 곡선(부드럽게·일정하게·빨리 출발·천천히 출발)을 정하고, 링크로 묶음을 함께 바꾸고, 원 틀로 스포트라이트를 만들어요.
+시연은 가상의 개최 도시 Port Alva를 둘러봐요.
 전체 목록: https://layercue.com/ko/changelog/
 처음이라면 「LayerCue 처음부터」 1편 「LayerCue 메인 창」부터 보세요.
 나레이션은 AI 음성, 도시 사진은 AI(FLUX)로 만든 것이고, 음악은 GarageBand 루프로 만들었어요. 도시·행사·인물은 가상이에요.
 
 챕터
 0:00 처음
-0:05 프레이밍 슬라이드 추가
-0:34 캔버스에서 틀 맞추기
-1:04 송출
-1:22 이동 시간·곡선
-1:43 원·경계 흐림
-2:02 사이에 끼운 슬라이드
-2:19 0.9.15 정리
+0:05 크롭 창
+0:45 캔버스에서 틀 맞추기
+1:10 투어 만들기
+1:49 송출
+2:10 마음대로 움직이기
+2:36 시간·곡선·원
+3:04 0.9.15 정리
 
 ========================================
 日本語 (JAPANESE)
 ========================================
 
 TITLE
-LayerCue 0.9.15 の新機能:フレーミング
+LayerCue 0.9.15 の新機能:フレーミング・クロップ画面・キャンバスで枠合わせ
 
 DESCRIPTION
-LayerCue 0.9.15 の新機能はフレーミング。1枚の写真の上をカメラが動きます。架空の開催都市 Port Alva を、旧市街の広場から灯台までめぐります。
-• フレーミングスライドの追加:画像スライドを右クリック → Framing → Add after this slide。同じ画像がすぐ後ろにでき、番号の点がまとまりを示します。
-• キャンバスで枠合わせ:エディターの空いた所をダブルクリックし、スクロールで拡大、ドラッグで位置合わせ。AI アプリもフレーミングスライドを作れます。
-• 送出:次のスライドに進むと、カメラが枠から枠へ移ります。遠い移動はいったん引いてから寄ります。
-• 移動時間・カーブ:背景の列で移動時間を決め、なめらか・一定・速く出発・ゆっくり出発から選びます。リンクをオンにするとまとまりが一緒に変わります。
-• 円・境界のぼかし:Crop and fit で枠を円に、サイズを決めて境界をぼかします。
-• 間に挟むスライド:文字はカメラが着いてから現れ、名所の間に動画を挟めます。
-ほかにも:クロップ画面が別ウィンドウで開き、枠を 16:9・4:3 に固定でき、動画の境界もぼかせます。
+LayerCue 0.9.15 が出ました。まずはすべての画像・動画スライドの新しいところ、それから大きな新機能、フレーミングです。
+• Crop and fit が別ウィンドウに。開いたまま作業でき、比率(自由・16:9・4:3)、背景のぼかし(既定が強めに)、境界のぼかしを設定します。
+• キャンバスで枠合わせ:エディターで画像・動画スライドをダブルクリックし、スクロールかピンチで拡大、ドラッグで位置合わせ。拡大バーは 100% で止まり、小さなマップが位置を示します。
+• フレーミング:1枚の写真、いくつもの止まり先。画像スライドを右クリック → Framing → Add after this slide。止まり先ごとにキャンバスで枠を合わせるか、AI アプリに任せます。
+• 送出すると、カメラが止まり先から止まり先へ移ります。遠い移動はいったん引いてから寄り、地名などの文字はカメラが着いてから現れます。
+• 自由に動く:最初のスライドで写真全体へ引き、どの止まり先へもまっすぐ飛び、止まり先の間に動画を置けます。
+• 移動ごとに時間とカーブ(なめらか・一定・速く出発・ゆっくり出発)、リンクでまとまりを一緒に変え、円の枠でスポットライトを作ります。
+デモは架空の開催都市 Port Alva をめぐります。
 すべての変更:https://layercue.com/ja/changelog/
 初めての方は「ゼロから LayerCue」第1回「LayerCue のメインウィンドウ」からどうぞ。
 ナレーションは AI 音声、都市の写真は AI(FLUX)で作成、音楽は GarageBand のループです。都市・イベント・人物は架空のものです。
 
 チャプター
 0:00 イントロ
-0:05 フレーミングスライドの追加
-0:34 キャンバスで枠合わせ
-1:04 送出
-1:22 移動時間・カーブ
-1:43 円・境界のぼかし
-2:02 間に挟むスライド
-2:19 0.9.15 まとめ
+0:05 クロップ画面
+0:45 キャンバスで枠合わせ
+1:10 ツアーを作る
+1:49 送出
+2:10 自由に動く
+2:36 時間・カーブ・円
+3:04 0.9.15 まとめ

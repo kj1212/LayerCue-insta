@@ -1,37 +1,37 @@
 var CFG = {
  "id": "s22-framing-one-picture",
  "ep": 20,
- "DUR": 34.15,
- "H": 6.91,
- "Rt": 24.76,
- "END0": 29.75,
+ "DUR": 39.25,
+ "H": 7.07,
+ "Rt": 29.48,
+ "END0": 34.85,
  "beats": [
   {
    "rec": "/Users/kj1212/projects/LayerCue-insta/video/ep20/rec/v2/s1.mp4",
-   "src": 15.62,
-   "t": 6.96,
-   "d": 4.48,
+   "src": 29.15,
+   "t": 7.12,
+   "d": 6.32,
    "audio": null,
-   "zx": 955.6,
-   "zy": 1304.5,
-   "zw": 1911.2,
-   "ox": 955.0,
-   "oy": 1304.5,
-   "ow": 1038,
-   "oh": 1011,
+   "zx": 3120.0,
+   "zy": 1591.5,
+   "zw": 1036.8,
+   "ox": 3120.0,
+   "oy": 1591.5,
+   "ow": 788,
+   "oh": 145,
    "lbl": [
-    "Framing",
-    ""
+    "Background blur",
+    "edge softness"
    ],
-   "line": "Here's an aerial photo of Port Alva, the host city for tonight's conference. Right-click the slide, open Framing, and choose Add after this slide.",
+   "line": "The background blur has its own slider now, and it starts out stronger. Edge softness blends the photo into it.",
    "zend": null,
    "zbeg": null
   },
   {
    "rec": "/Users/kj1212/projects/LayerCue-insta/video/ep20/rec/v2/s2.mp4",
-   "src": 6.45,
-   "t": 11.44,
-   "d": 4.75,
+   "src": 7.38,
+   "t": 13.43,
+   "d": 5.41,
    "audio": null,
    "zx": 2121.0,
    "zy": 1050.0,
@@ -44,15 +44,15 @@ var CFG = {
     "Frame it",
     ""
    ],
-   "line": "Scroll to zoom, and drag the picture into place. This one shows the old town square.",
+   "line": "Double-click it. Scroll or pinch to zoom, and drag the picture into place.",
    "zend": null,
    "zbeg": null
   },
   {
-   "rec": "/Users/kj1212/projects/LayerCue-insta/video/ep20/rec/v2/s3.mp4",
-   "src": 8.65,
-   "t": 16.19,
-   "d": 4.49,
+   "rec": "/Users/kj1212/projects/LayerCue-insta/video/ep20/rec/v2/s4.mp4",
+   "src": 5.23,
+   "t": 18.85,
+   "d": 6.83,
    "audio": null,
    "zx": 1920.0,
    "zy": 1050.0,
@@ -62,18 +62,18 @@ var CFG = {
    "ow": 3380,
    "oh": 1910,
    "lbl": [
-    "Audience screen",
+    "Glide",
     ""
    ],
-   "line": "Over to the lighthouse. A long jump pulls back first, then moves in.",
+   "line": "The camera glides to the old town square, and its name appears once it lands.",
    "zend": null,
    "zbeg": null
   },
   {
    "rec": "/Users/kj1212/projects/LayerCue-insta/video/ep20/rec/v2/s6.mp4",
-   "src": 0.85,
-   "t": 20.68,
-   "d": 4.08,
+   "src": 23.45,
+   "t": 25.68,
+   "d": 3.8,
    "audio": null,
    "zx": 2121.0,
    "zy": 1050.0,
@@ -86,7 +86,7 @@ var CFG = {
     "Spotlight",
     ""
    ],
-   "line": "Text on a framing slide waits until the camera lands.",
+   "line": "Want a spotlight? In Crop and fit, switch the frame to a circle, and set its size.",
    "zend": null,
    "zbeg": null
   }
@@ -98,53 +98,53 @@ var CFG = {
   },
   {
    "file": "/Users/kj1212/projects/LayerCue-insta/video/shorts/s22-framing-one-picture/audio/01.wav",
-   "t": 7.11
+   "t": 7.27
   },
   {
    "file": "/Users/kj1212/projects/LayerCue-insta/video/shorts/s22-framing-one-picture/audio/02.wav",
-   "t": 11.59
+   "t": 13.58
   },
   {
    "file": "/Users/kj1212/projects/LayerCue-insta/video/shorts/s22-framing-one-picture/audio/03.wav",
-   "t": 16.34
+   "t": 19.0
   },
   {
    "file": "/Users/kj1212/projects/LayerCue-insta/video/shorts/s22-framing-one-picture/audio/04.wav",
-   "t": 20.83
+   "t": 25.83
   },
   {
    "file": "/Users/kj1212/projects/LayerCue-insta/video/shorts/s22-framing-one-picture/audio/05.wav",
-   "t": 24.96
+   "t": 29.68
   },
   {
    "file": "/Users/kj1212/projects/LayerCue-insta/video/shorts/s22-framing-one-picture/audio/06.wav",
-   "t": 27.48
+   "t": 32.58
   }
  ],
  "subs": [
   [
    0.35,
-   6.81
+   6.97
   ],
   [
-   7.06,
-   11.34
+   7.22,
+   13.34
   ],
   [
-   11.54,
-   16.09
+   13.53,
+   18.74
   ],
   [
-   16.29,
-   20.58
+   18.95,
+   25.58
   ],
   [
-   20.78,
-   24.66
+   25.78,
+   29.38
   ],
   [
-   27.38,
-   29.75
+   32.48,
+   34.85
   ]
  ],
  "endframes": "/Users/kj1212/projects/LayerCue-insta/video/frames/end-s22-framing-one-picture/00000.png",

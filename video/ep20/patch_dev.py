@@ -4,7 +4,7 @@
     ../.venv/bin/python patch_dev.py s1 s2 …"""
 import os, subprocess, sys, pathlib, numpy as np
 H = pathlib.Path(__file__).resolve().parent; R = H / "rec" / "v2"; PATCH = H.parent / "ep12" / "patch" / "status.png"
-SHOW_X, EDIT_X, Y = 1272, 1516, 2104     # 20편: 편집 막대의 프레젠테이션 이름(Port Alva tour)이 짧아 기기 이름이 32 px 왼쪽
+SHOW_X, EDIT_X, Y = 1272, int(os.environ.get("EDIT_X", 1516)), 2104     # Old town 장은 EDIT_X=1468     # 20편: 편집 막대의 프레젠테이션 이름(Port Alva tour)이 짧아 기기 이름이 32 px 왼쪽
 def edit_lit(src):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-vf", "crop=6:6:206:2114,scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     a = np.frombuffer(r, np.uint8).reshape(-1, 3).astype(int); return (a[:, 2] > 150) & (a[:, 0] < 140)

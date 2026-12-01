@@ -23,7 +23,7 @@
   .pill { position: absolute; font-family: var(--mono); font-weight: 500; font-size: 64px; letter-spacing: .12em; padding: 16px 34px 13px; border-radius: 999px; color: #141414;
           background: linear-gradient(90deg, var(--a1), var(--a2)); box-shadow: 0 16px 60px rgba(255,94,138,.35); white-space: nowrap; }
   .pill.chg { background: #F2EEE4; box-shadow: 0 16px 60px rgba(242,238,228,.18); }
-  .name { position: absolute; font-weight: 800; letter-spacing: -.045em; line-height: .9; white-space: nowrap; }
+  .name { position: absolute; font-weight: 800; letter-spacing: -.045em; line-height: .9; white-space: nowrap; padding-bottom: .2em; }     /* g · y 아래가 잘렸다(clip-path 가 줄 높이 .9 상자로 자른다) */
   .sub { position: absolute; font-weight: 500; font-size: 76px; letter-spacing: -.015em; color: rgba(242,238,228,.62); white-space: nowrap; }
   /* 진행 줄 — 다섯 칸, 지금 것만 그라데이션 */
   .prog { position: absolute; left: 230px; right: 230px; bottom: 150px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }

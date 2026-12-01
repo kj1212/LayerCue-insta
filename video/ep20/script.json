@@ -1,33 +1,49 @@
 {
- "title": "What's New in LayerCue 0.9.15: Framing",
- "version": 1,
+ "title": "What's New in LayerCue 0.9.15: Framing, Crop and Fit, and Frame on the Canvas",
+ "version": 3,
  "segments": [
   {
    "id": "s1",
-   "chapter": "Add a framing slide",
-   "tag": "STEP 01",
+   "chapter": "The crop window",
+   "tag": "UPDATED",
    "lines": [
     {
-     "text": "LayerCue 0.9.15 brings one big new feature: framing. One picture, and a camera that moves across it.",
-     "pause": 0.6,
-     "screen": "",
-     "action": "",
-     "caption": "",
-     "keys": "",
-     "say": "LayerCue zero point nine point fifteen brings one big new feature: framing. One picture, and a camera that moves across it."
-    },
-    {
-     "text": "Here's an aerial photo of Port Alva, the host city for tonight's conference. Right-click the slide, open Framing, and choose Add after this slide.",
-     "pause": 1.0,
-     "screen": "",
-     "action": "",
-     "caption": "",
-     "keys": "",
-     "say": "Here's an aerial photo of Port Alva, the host city for tonight's conference. Right-click the slide, open Framing, and choose Add after this slide."
-    },
-    {
-     "text": "A second slide with the same photo lands right behind it. The numbered dots show they belong together.",
+     "text": "LayerCue 0.9.15 is out. First, what's new for every picture and video slide. Then the big one: framing.",
      "pause": 0.8,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": "",
+     "say": "LayerCue zero point nine point fifteen is out. First, what's new for every picture and video slide. Then the big one: framing."
+    },
+    {
+     "text": "Here's a tall photo of the old town. Open Crop and fit. It's now a window of its own, so it can stay open while you work.",
+     "pause": 1.2,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    },
+    {
+     "text": "Choose Fit and blur, then pick a ratio: free, 16:9 or 4:3.",
+     "pause": 1.6,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": "",
+     "say": "Choose Fit and blur, then pick a ratio: free, sixteen by nine, or four by three."
+    },
+    {
+     "text": "The background blur has its own slider now, and it starts out stronger. Edge softness blends the photo into it.",
+     "pause": 2.4,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    },
+    {
+     "text": "Done closes it.",
+     "pause": 0.6,
      "screen": "",
      "action": "",
      "caption": "",
@@ -39,36 +55,37 @@
   },
   {
    "id": "s2",
-   "chapter": "Frame it on the canvas",
-   "tag": "STEP 02",
+   "chapter": "Frame on the canvas",
+   "tag": "NEW",
    "lines": [
     {
-     "text": "Open the editor, and double-click an empty spot on the canvas.",
+     "text": "New in this version: frame any picture or video right on the canvas.",
+     "pause": 0.6,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    },
+    {
+     "text": "Double-click it. Scroll or pinch to zoom, and drag the picture into place.",
+     "pause": 2.6,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    },
+    {
+     "text": "The zoom bar snaps to 100 percent, and the little map shows where you are.",
      "pause": 1.2,
      "screen": "",
      "action": "",
      "caption": "",
-     "keys": ""
+     "keys": "",
+     "say": "The zoom bar snaps to one hundred percent, and the little map shows where you are."
     },
     {
-     "text": "Scroll to zoom, and drag the picture into place. This one shows the old town square.",
-     "pause": 2.0,
-     "screen": "",
-     "action": "",
-     "caption": "",
-     "keys": ""
-    },
-    {
-     "text": "Press Escape when it looks right. Each slide keeps its own frame.",
+     "text": "Press Escape when it looks right.",
      "pause": 0.8,
-     "screen": "",
-     "action": "",
-     "caption": "",
-     "keys": ""
-    },
-    {
-     "text": "Need more stops? Add them the same way, or ask your AI app. It can build framing slides for you.",
-     "pause": 2.0,
      "screen": "",
      "action": "",
      "caption": "",
@@ -80,19 +97,43 @@
   },
   {
    "id": "s3",
-   "chapter": "Send it out",
-   "tag": "STEP 03",
+   "chapter": "Build a tour",
+   "tag": "FRAMING 1",
    "lines": [
     {
-     "text": "Now send it out. Go to the next slide, and the camera glides from one frame to the next.",
-     "pause": 2.2,
+     "text": "Now the new feature: framing. One picture, and a camera that moves across it.",
+     "pause": 0.6,
      "screen": "",
      "action": "",
      "caption": "",
      "keys": ""
     },
     {
-     "text": "Over to the lighthouse. A long jump pulls back first, then moves in.",
+     "text": "Here's an aerial photo of Port Alva, tonight's host city. Right-click the slide, open Framing, and choose Add after this slide.",
+     "pause": 1.0,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    },
+    {
+     "text": "The same photo lands right behind it. The numbered dots and the line show they're one group.",
+     "pause": 0.8,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    },
+    {
+     "text": "Frame it the same way: double-click, zoom, drag. This stop is the old town square.",
+     "pause": 2.6,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    },
+    {
+     "text": "Add as many stops as you like, or ask your AI app to build them for you.",
      "pause": 2.4,
      "screen": "",
      "action": "",
@@ -105,11 +146,19 @@
   },
   {
    "id": "s4",
-   "chapter": "Move time and curve",
-   "tag": "STEP 04",
+   "chapter": "Send it out",
+   "tag": "FRAMING 2",
    "lines": [
     {
-     "text": "Each move has its own speed. In the background row, set the move time.",
+     "text": "Send the first slide, then go to the next one.",
+     "pause": 1.2,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    },
+    {
+     "text": "The camera glides to the old town square, and its name appears once it lands.",
      "pause": 1.4,
      "screen": "",
      "action": "",
@@ -117,7 +166,65 @@
      "keys": ""
     },
     {
-     "text": "Then pick a curve: smooth, steady, quick start or slow start.",
+     "text": "Next, the lighthouse. A long jump pulls back first, then moves in.",
+     "pause": 2.2,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    }
+   ],
+   "start": 0,
+   "end": 0
+  },
+  {
+   "id": "s5",
+   "chapter": "Go anywhere",
+   "tag": "FRAMING 3",
+   "lines": [
+    {
+     "text": "You're not stuck going in order. Click the first slide, and the camera pulls back to the whole city.",
+     "pause": 1.6,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    },
+    {
+     "text": "Or skip ahead. Click any stop, and it flies straight there.",
+     "pause": 2.0,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    },
+    {
+     "text": "A video can sit between stops. It plays once it's on, and a dotted line keeps the group together.",
+     "pause": 3.0,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    }
+   ],
+   "start": 0,
+   "end": 0
+  },
+  {
+   "id": "s6",
+   "chapter": "Time, curve and circle",
+   "tag": "FRAMING 4",
+   "lines": [
+    {
+     "text": "Every move has its own time and curve, in the background row.",
+     "pause": 1.0,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    },
+    {
+     "text": "Set the move time, then pick a curve: smooth, steady, quick start or slow start.",
      "pause": 1.6,
      "screen": "",
      "action": "",
@@ -131,60 +238,10 @@
      "action": "",
      "caption": "",
      "keys": ""
-    }
-   ],
-   "start": 0,
-   "end": 0
-  },
-  {
-   "id": "s5",
-   "chapter": "Circle and soft edges",
-   "tag": "STEP 05",
-   "lines": [
-    {
-     "text": "Want a spotlight? Open Crop and fit, and switch the frame to a circle.",
-     "pause": 1.6,
-     "screen": "",
-     "action": "",
-     "caption": "",
-     "keys": ""
     },
     {
-     "text": "Soften the edge, and everything outside the circle blurs away.",
-     "pause": 2.0,
-     "screen": "",
-     "action": "",
-     "caption": "",
-     "keys": ""
-    },
-    {
-     "text": "You can set the circle's size here too.",
-     "pause": 1.6,
-     "screen": "",
-     "action": "",
-     "caption": "",
-     "keys": ""
-    }
-   ],
-   "start": 0,
-   "end": 0
-  },
-  {
-   "id": "s6",
-   "chapter": "Slides in between",
-   "tag": "STEP 06",
-   "lines": [
-    {
-     "text": "Text on a framing slide waits until the camera lands.",
-     "pause": 1.6,
-     "screen": "",
-     "action": "",
-     "caption": "",
-     "keys": ""
-    },
-    {
-     "text": "And you can put another slide in between, like a short video. A dotted line keeps the group together.",
-     "pause": 1.6,
+     "text": "Want a spotlight? In Crop and fit, switch the frame to a circle, and set its size.",
+     "pause": 2.4,
      "screen": "",
      "action": "",
      "caption": "",
@@ -207,15 +264,6 @@
      "caption": "",
      "keys": "",
      "say": "That's LayerCue zero point nine point fifteen."
-    },
-    {
-     "text": "Also new: the crop window opens on its own, frames can lock to 16:9 or 4:3, and videos get soft edges too.",
-     "pause": 0.6,
-     "screen": "",
-     "action": "",
-     "caption": "",
-     "keys": "",
-     "say": "Also new: the crop window opens on its own, frames can lock to sixteen by nine or four by three, and videos get soft edges too."
     },
     {
      "text": "New here? Start with Episode 1. And when the next version ships, we'll be back.",

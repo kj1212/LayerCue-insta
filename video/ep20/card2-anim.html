@@ -23,7 +23,7 @@
   .pill { position: absolute; font-family: var(--mono); font-weight: 500; font-size: 64px; letter-spacing: .12em; padding: 16px 34px 13px; border-radius: 999px; color: #141414;
           background: linear-gradient(90deg, var(--a1), var(--a2)); box-shadow: 0 16px 60px rgba(255,94,138,.35); white-space: nowrap; }
   .pill.chg { background: #F2EEE4; box-shadow: 0 16px 60px rgba(242,238,228,.18); }
-  .name { position: absolute; font-weight: 800; letter-spacing: -.045em; line-height: .9; white-space: nowrap; }
+  .name { position: absolute; font-weight: 800; letter-spacing: -.045em; line-height: .9; white-space: nowrap; padding-bottom: .2em; }     /* g · y 아래가 잘렸다(clip-path 가 줄 높이 .9 상자로 자른다) */
   .sub { position: absolute; font-weight: 500; font-size: 76px; letter-spacing: -.015em; color: rgba(242,238,228,.62); white-space: nowrap; }
   /* 진행 줄 — 다섯 칸, 지금 것만 그라데이션 */
   .prog { position: absolute; left: 230px; right: 230px; bottom: 150px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; }
@@ -58,18 +58,18 @@
   <div class="frame">
     <div class="glow"></div><div class="cols"></div><div class="noise"></div>
     <div id="body"></div>
-    <div class="prog"><div data-id="s1">01 Add</div><div data-id="s2">02 Frame</div><div data-id="s3">03 Send out</div><div data-id="s4">04 Move</div><div data-id="s5">05 Circle</div><div data-id="s6">06 In between</div></div>
+    <div class="prog"><div data-id="s1">Crop window</div><div data-id="s2">Canvas</div><div data-id="s3">Tour</div><div data-id="s4">Send out</div><div data-id="s5">Go anywhere</div><div data-id="s6">Time &amp; circle</div></div>
   </div>
   <div class="wipe"></div>
 </div>
 <script>
   const C = {
-    s1: { tag: "STEP 01", num: "01", name: "Add a <span class='grad'>framing</span> slide", sub: "Right-click, Framing, Add after this slide.", lbl: "Right-click menu", vis: `<img src="media/cc-s1.png" style="height:740px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)">` },
-    s2: { tag: "STEP 02", num: "02", name: "Frame it on the <span class='grad'>canvas</span>", sub: "Double-click, scroll to zoom, drag into place.", lbl: "Editor canvas", vis: `<img src="media/cc-s2.png" style="width:1380px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)">` },
-    s3: { tag: "STEP 03", num: "03", name: "Send it <span class='grad'>out</span>", sub: "Next slide, and the camera glides to the next frame.", lbl: "Audience screen", vis: `<img src="media/cc-s3.png" style="width:1380px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)">` },
-    s4: { tag: "STEP 04", num: "04", name: "Move time &amp; <span class='grad'>curve</span>", sub: "Set the speed, pick a curve, link the group.", lbl: "Background row", vis: `<img src="media/cc-s4.png" style="width:1380px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)">` },
-    s5: { tag: "STEP 05", num: "05", name: "Circle &amp; soft <span class='grad'>edges</span>", sub: "A spotlight on one place, the rest blurred away.", lbl: "Crop and fit", vis: `<img src="media/cc-s5.png" style="width:1380px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)">` },
-    s6: { tag: "STEP 06", num: "06", name: "Slides in <span class='grad'>between</span>", sub: "Text waits for the camera. Videos fit in between.", lbl: "Framing slide with text", vis: `<img src="media/cc-s6.png" style="width:1380px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)">` },
+    s1: { tag: "UPDATED", num: "", name: "The crop <span class='grad'>window</span>", sub: "Its own window. Ratios, background blur, soft edges.", lbl: "Crop and fit", vis: `<img src="media/cc-s1.png" style="width:1380px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)">` },
+    s2: { tag: "NEW", num: "", name: "Frame on the <span class='grad'>canvas</span>", sub: "Any picture or video. Double-click, zoom, drag.", lbl: "Editor canvas", vis: `<img src="media/cc-s2.png" style="width:1380px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)">` },
+    s3: { tag: "FRAMING 1", num: "", name: "Build a <span class='grad'>tour</span>", sub: "One photo, many stops. Add them, or ask your AI app.", lbl: "One group", vis: `<img src="media/cc-s3.png" style="width:1380px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)">` },
+    s4: { tag: "FRAMING 2", num: "", name: "Send it <span class='grad'>out</span>", sub: "The camera glides. The name appears when it lands.", lbl: "Audience screen", vis: `<img src="media/cc-s4.png" style="width:1380px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)">` },
+    s5: { tag: "FRAMING 3", num: "", name: "Go <span class='grad'>anywhere</span>", sub: "Back to the start, skip ahead, play a video between.", lbl: "Audience screen", vis: `<img src="media/cc-s5.png" style="width:1380px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)">` },
+    s6: { tag: "FRAMING 4", num: "", name: "Time, curve &amp; <span class='grad'>circle</span>", sub: "Speed and feel for every move. A spotlight, too.", lbl: "Lighthouse stop", vis: `<img src="media/cc-s6.png" style="width:1380px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)">` },
   };
   const SHAPE = `<svg width="1320" height="810" viewBox="40 0 360 220"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A74E6"/><stop offset="1" stop-color="#4F57C8"/></linearGradient></defs>
       <path d="M 370 62 L 330.4 161 Q 310 212 256 212 L 70 212 L 109.6 113 Q 130 62 184 62 Z" fill="url(#sh)"/>
@@ -82,7 +82,7 @@
   const q = new URLSearchParams(location.search), id = q.get("id") || "s2", st = q.get("style") || "a", d = C[id];
   window.DUR = +(q.get("dur") || 4);
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const chg = d.tag === "CHANGED";
+  const chg = d.tag === "UPDATED";
   $('#body').className = st;
   $('#body').innerHTML = st === "a"
     ? `<div class="kick">What's new · LayerCue 0.9.15</div><div class="pill ${chg ? 'chg' : ''}">${d.tag}</div>

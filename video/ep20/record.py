@@ -83,9 +83,11 @@ def main(path):
     # ffmpeg 로 LG 화면(Capture screen 1)을 처음부터 30 fps 고정으로 — screencapture 는 가변 프레임률이라 AE 가 시각을 잘못 읽었다
     sck = None
     if os.environ.get("REC_SCK"):     # 20편: ScreenCaptureKit(tools/screenrec) — avfoundation 이 창 없이 바탕만 찍게 되었다
-        raw = sub / f"{take['name']}.raw.mov"
-        sck = subprocess.Popen([str(HERE.parent / "tools" / "screenrec"), os.environ["REC_SCK"], str(raw), str(take["sec"] + PRE + 1.5),
-                                os.environ.get("REC_CURSOR", "1")], stdout=subprocess.PIPE, text=True)
+        raw = sub / f"{take['name']}.raw.mov"; raw2 = sub / f"{take['name']}.raw2.mov"
+        two = "," in os.environ["REC_SCK"] or take.get("stage2")          # 20편: 관객 화면도 같이 — <name>-stage.mp4
+        scr = os.environ["REC_SCK"] + ("" if "," in os.environ["REC_SCK"] or not two else ",Stage Monitor")
+        sck = subprocess.Popen([str(HERE.parent / "tools" / "screenrec"), scr, str(raw) + ("," + str(raw2) if two else ""), str(take["sec"] + PRE + 1.5),
+                                os.environ.get("REC_CURSOR", "1") + (",0" if two else "")], stdout=subprocess.PIPE, text=True)
         s_start = float(sck.stdout.readline().split()[1])
         rec = subprocess.Popen(["true"])
     else:
@@ -114,6 +116,10 @@ def main(path):
         vf = ("" if off > 0 else f"tpad=start_mode=clone:start_duration={-off},") + "fps=30,scale='min(iw,3840)':-2,tpad=stop_mode=clone:stop_duration=30"     # 화면이 멈춰 있으면 프레임이 없다 — 끝을 늘려 채운다 · Stage Monitor 는 5120 이라 3840 으로(하드웨어 인코더 한도)
         subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *vin, "-vf", vf, "-t", str(take["sec"]), "-c:v", "h264_videotoolbox", "-b:v", "50M",
                         "-pix_fmt", "yuv420p", "-r", "30", str(mov)], check=True)
+        if two:
+            vin2 = (["-ss", str(off)] if off > 0 else []) + ["-i", str(raw2)]
+            subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *vin2, "-vf", vf, "-t", str(take["sec"]), "-c:v", "h264_videotoolbox", "-b:v", "50M",
+                            "-pix_fmt", "yuv420p", "-r", "30", str(sub / f"{take['name']}-stage.mp4")], check=True)
         print("sck offset", off)
     if rec2: rec2.wait()
     if aud:

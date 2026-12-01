@@ -1,13 +1,13 @@
 YOUTUBE SHORT — upload the vertical video; YouTube makes it a Short (under 3 min, 9:16).
 
 TITLE
-Framing in 0.9.15: Add it. Frame it. Send it. Spotlight. #Shorts
+Framing in 0.9.15: Crop window. Frame it. Glide. Spotlight. #Shorts
 
 DESCRIPTION
-LayerCue 0.9.15: framing. One picture, and a camera that moves across it. Right-click a picture slide, and add a framing slide after it. Double-click the canvas, then scroll and drag to frame each stop. Go to the next slide, and the camera glides across the picture. Make the frame a circle, and soften everything around it.
+LayerCue 0.9.15: framing, a new crop window, and framing right on the canvas. The crop window is its own window now, with ratios, background blur and soft edges. Double-click any picture, then zoom and drag to frame it right on the canvas. Framing turns one photo into a tour. The camera glides, and each name appears when it lands. Make the frame a circle for a spotlight.
 
 Free while it's in beta, on Mac and Windows: https://layercue.com
-Full tutorial — LayerCue from Zero, Episode 20 (What's New in LayerCue 0.9.15: Framing): https://www.youtube.com/playlist?list=PLbN0h6kQZtT8
+Full tutorial — LayerCue from Zero, Episode 20 (What's New in LayerCue 0.9.15: Framing, Crop and Fit, and Frame on the Canvas): https://www.youtube.com/playlist?list=PLbN0h6kQZtT8
 
 The narration and music were made with AI running on a Mac. The event in the demo is made up.
 
@@ -23,7 +23,7 @@ SUBTITLES
 subtitles/s22-framing-one-picture-en.srt, -ko.srt, -ja.srt as 'With timing'.
 
 INSTAGRAM CAPTION
-LayerCue 0.9.15: framing. One picture, and a camera that moves across it. Add it. Frame it. Send it. Spotlight.
+LayerCue 0.9.15: framing, a new crop window, and framing right on the canvas. Crop window. Frame it. Glide. Spotlight.
 Free on Mac & Windows while it's in beta.
 🎬 Full episode → link in bio (LayerCue from Zero, Ep 20)
 
@@ -35,23 +35,23 @@ Narration and music made with AI on a Mac.
 ========================================
 
 TITLE
-추가. 틀 맞추기. 송출. 스포트라이트. #Shorts
+크롭 창. 틀 맞추기. 이동. 스포트라이트. #Shorts
 
 DESCRIPTION
-LayerCue 0.9.15: 프레이밍. 그림 한 장 위를 카메라가 움직여요. 그림 슬라이드를 오른쪽 클릭하고, 뒤에 프레이밍 슬라이드를 더해요. 캔버스를 두 번 클릭하고, 스크롤과 끌기로 멈출 곳마다 틀을 맞춰요. 다음 슬라이드로 넘기면 카메라가 그림 위를 미끄러지듯 옮겨 가요. 틀을 원으로 바꾸고, 둘레를 부드럽게 흐려요.
+LayerCue 0.9.15: 프레이밍, 새 크롭 창, 그리고 캔버스에서 바로 틀 맞추기. 크롭 창이 따로 뜨는 창이 되었어요. 비율, 배경 흐림, 경계 흐림까지. 아무 그림이나 두 번 클릭하고, 확대하고 끌어서 캔버스에서 바로 틀을 맞춰요. 프레이밍은 사진 한 장을 투어로 바꿔요. 카메라가 옮겨 가고, 도착하면 이름이 나타나요. 틀을 원으로 바꾸면 스포트라이트가 돼요.
 
 베타 기간 무료, Mac과 Windows: https://layercue.com
-전체 강좌 — LayerCue 처음부터, 20편(LayerCue 0.9.15 새 기능: 프레이밍): https://www.youtube.com/playlist?list=PLbN0h6kQZtT8
+전체 강좌 — LayerCue 처음부터, 20편(LayerCue 0.9.15 새 기능: 프레이밍, 크롭 창, 캔버스에서 틀 맞추기): https://www.youtube.com/playlist?list=PLbN0h6kQZtT8
 
 ========================================
 日本語 (JAPANESE)
 ========================================
 
 TITLE
-追加。枠合わせ。送出。スポットライト。 #Shorts
+クロップ画面。枠合わせ。移動。スポットライト。 #Shorts
 
 DESCRIPTION
-LayerCue 0.9.15:フレーミング。1枚の写真の上をカメラが動きます。画像スライドを右クリックし、後ろにフレーミングスライドを追加。キャンバスをダブルクリックし、スクロールとドラッグで止まる所ごとに枠合わせ。次のスライドに進むと、カメラが写真の上をすっと移ります。枠を円にして、まわりをやわらかくぼかします。
+LayerCue 0.9.15:フレーミング、新しいクロップ画面、そしてキャンバスで直接枠合わせ。クロップ画面が別ウィンドウに。比率、背景のぼかし、境界のぼかしも。どの画像もダブルクリックし、拡大とドラッグでキャンバス上で枠を合わせます。フレーミングは1枚の写真をツアーに。カメラが移り、着くと名前が現れます。枠を円にすればスポットライトに。
 
 ベータ期間は無料、Mac と Windows: https://layercue.com
-フル講座 — ゼロから LayerCue 第20回(LayerCue 0.9.15 の新機能:フレーミング): https://www.youtube.com/playlist?list=PLbN0h6kQZtT8
+フル講座 — ゼロから LayerCue 第20回(LayerCue 0.9.15 の新機能:フレーミング・クロップ画面・キャンバスで枠合わせ): https://www.youtube.com/playlist?list=PLbN0h6kQZtT8
