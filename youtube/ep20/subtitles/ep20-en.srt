@@ -1,0 +1,80 @@
+1
+00:00:07,200 --> 00:00:15,500
+LayerCue 0.9.15 brings one big new feature: framing. One picture, and a camera that moves across it.
+
+2
+00:00:16,170 --> 00:00:25,670
+Here's an aerial photo of Port Alva, the host city for tonight's conference. Right-click the slide, open Framing, and choose Add after this slide.
+
+3
+00:00:26,740 --> 00:00:33,100
+A second slide with the same photo lands right behind it. The numbered dots show they belong together.
+
+4
+00:00:37,720 --> 00:00:41,650
+Open the editor, and double-click an empty spot on the canvas.
+
+5
+00:00:42,920 --> 00:00:48,270
+Scroll to zoom, and drag the picture into place. This one shows the old town square.
+
+6
+00:00:50,340 --> 00:00:54,320
+Press Escape when it looks right. Each slide keeps its own frame.
+
+7
+00:00:55,190 --> 00:01:01,400
+Need more stops? Add them the same way, or ask your AI app. It can build framing slides for you.
+
+8
+00:01:07,020 --> 00:01:12,650
+Now send it out. Go to the next slide, and the camera glides from one frame to the next.
+
+9
+00:01:14,920 --> 00:01:19,410
+Over to the lighthouse. A long jump pulls back first, then moves in.
+
+10
+00:01:25,630 --> 00:01:30,170
+Each move has its own speed. In the background row, set the move time.
+
+11
+00:01:31,640 --> 00:01:35,750
+Then pick a curve: smooth, steady, quick start or slow start.
+
+12
+00:01:37,420 --> 00:01:41,140
+Turn on the link, and the linked slides in the group change together.
+
+13
+00:01:45,960 --> 00:01:50,400
+Want a spotlight? Open Crop and fit, and switch the frame to a circle.
+
+14
+00:01:52,070 --> 00:01:56,030
+Soften the edge, and everything outside the circle blurs away.
+
+15
+00:01:58,100 --> 00:02:00,330
+You can set the circle's size here too.
+
+16
+00:02:05,750 --> 00:02:09,370
+Text on a framing slide waits until the camera lands.
+
+17
+00:02:11,040 --> 00:02:17,250
+And you can put another slide in between, like a short video. A dotted line keeps the group together.
+
+18
+00:02:20,270 --> 00:02:23,100
+That's LayerCue 0.9.15.
+
+19
+00:02:23,770 --> 00:02:32,590
+Also new: the crop window opens on its own, frames can lock to 16:9 or 4:3, and videos get soft edges too.
+
+20
+00:02:33,260 --> 00:02:38,250
+New here? Start with Episode 1. And when the next version ships, we'll be back.
+

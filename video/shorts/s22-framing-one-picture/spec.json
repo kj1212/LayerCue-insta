@@ -1,0 +1,62 @@
+{
+ "ep": "20",
+ "slug": "framing-one-picture",
+ "title": "Framing in 0.9.15",
+ "hook": [
+  "LayerCue 0.9.15",
+  "Framing"
+ ],
+ "theme": "whatsnew",
+ "pill": "STEP",
+ "hook_vo": "LayerCue zero point nine point fifteen: framing. One picture, and a camera that moves across it.",
+ "tags": "FRAME.,GLIDE.,SHOW.",
+ "hook_sub": "LayerCue 0.9.15: framing. One picture, and a camera that moves across it.",
+ "ep_vo": "The What's New video walks you through it.",
+ "tag_html": "WHAT'S NEW · <b>LAYERCUE 0.9.15</b>",
+ "beats": [
+  {
+   "b": 1,
+   "w": "Add it",
+   "s": "right-click, <b>framing</b>",
+   "vo": "Right-click a picture slide, and add a framing slide after it."
+  },
+  {
+   "b": 5,
+   "w": "Frame it",
+   "s": "scroll and <b>drag</b>",
+   "vo": "Double-click the canvas, then scroll and drag to frame each stop."
+  },
+  {
+   "b": 7,
+   "w": "Send it",
+   "s": "the camera <b>glides</b>",
+   "vo": "Go to the next slide, and the camera glides across the picture."
+  },
+  {
+   "b": 15,
+   "w": "Spotlight",
+   "s": "circle, soft <b>edges</b>",
+   "vo": "Make the frame a circle, and soften everything around it."
+  }
+ ],
+ "id": "s22-framing-one-picture",
+ "lines": [
+  "LayerCue zero point nine point fifteen: framing. One picture, and a camera that moves across it.",
+  "Right-click a picture slide, and add a framing slide after it.",
+  "Double-click the canvas, then scroll and drag to frame each stop.",
+  "Go to the next slide, and the camera glides across the picture.",
+  "Make the frame a circle, and soften everything around it.",
+  "Add it. Frame it. Send it. Spotlight.",
+  "The What's New video walks you through it."
+ ],
+ "vo_at": [
+  0.35,
+  7.11,
+  11.59,
+  16.34,
+  20.83,
+  24.96,
+  27.48
+ ],
+ "dur": 34.15
+}

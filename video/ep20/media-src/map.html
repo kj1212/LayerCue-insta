@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- 20편 프레이밍 시연 그림 — 가상의 콘퍼런스 「Summit 2026」 행사장 지도. 2560×1440 레이아웃을 ×2 로 찍어 5120×2880.
+     node ../media-src/shot.mjs map.html #m ../media/summit-map.png -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../brand.css">
+<style>
+  body { margin: 0; }
+  #m { position: relative; width: 2560px; height: 1440px; overflow: hidden; background: #EFEBE2; font-family: 'Archivo', sans-serif; color: #1D1B22; }
+  #m::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(29,27,34,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(29,27,34,.045) 1px, transparent 1px); background-size: 40px 40px; }
+  .bld { position: absolute; left: 150px; top: 200px; width: 2260px; height: 1110px; background: #FBF9F4; border: 10px solid #2A2733; border-radius: 26px; box-shadow: 0 30px 80px rgba(42,39,51,.12); }
+  .zone { position: absolute; border-radius: 18px; box-sizing: border-box; padding: 28px 34px; }
+  .zone h3 { margin: 0; font-weight: 800; font-size: 46px; letter-spacing: -.02em; line-height: 1; }
+  .zone p { margin: 10px 0 0; font-family: 'DM Mono', monospace; font-weight: 500; font-size: 24px; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .tag { position: absolute; top: 24px; right: 26px; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+         font-family: 'DM Mono', monospace; font-weight: 500; font-size: 30px; background: #1D1B22; color: #FBF9F4; }
+  /* 본 무대 */
+  .stage { left: 190px; top: 240px; width: 1050px; height: 600px; background: #3C3F9E; color: #F4F2FF; }
+  .stage .plat { position: absolute; left: 50%; top: 120px; transform: translateX(-50%); width: 640px; height: 110px; border-radius: 0 0 320px 320px / 0 0 110px 110px; background: #23256A; }
+  .stage .plat::after { content: "STAGE"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 26px; letter-spacing: .3em; color: #A9ACF5; }
+  .stage .seats { position: absolute; left: 110px; right: 110px; top: 270px; bottom: 50px; background-image: radial-gradient(circle, rgba(244,242,255,.55) 7px, transparent 8px); background-size: 34px 36px; background-repeat: space; }
+  .stage h3, .stage p { position: relative; }
+  /* 전시장 */
+  .expo { left: 1290px; top: 240px; width: 1080px; height: 600px; background: #FFE2D6; color: #5A2412; }
+  .booths { position: absolute; left: 34px; right: 34px; top: 140px; bottom: 30px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 22px; }
+  .booths div { background: #FF8A6B; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-weight: 500; font-size: 34px; color: #FFF4EE; }
+  .booths div.hl { background: #E0452B; }
+  /* 워크숍 */
+  .ws { left: 190px; top: 880px; width: 600px; height: 390px; background: #D2EEE8; color: #11473F; }
+  .rooms { position: absolute; left: 34px; right: 34px; top: 140px; bottom: 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .rooms div { background: #4BB3A2; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #F2FFFC; font-weight: 700; font-size: 32px; }
+  .rooms div i { font-style: normal; font-family: 'DM Mono', monospace; font-size: 20px; letter-spacing: .1em; opacity: .85; margin-top: 6px; }
+  /* 등록 */
+  .reg { left: 830px; top: 880px; width: 560px; height: 390px; background: #FFE9B0; color: #5B4300; }
+  .desk { position: absolute; left: 60px; right: 60px; bottom: 60px; height: 70px; border-radius: 35px; background: #F2B630; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 24px; letter-spacing: .2em; color: #5B4300; }
+  /* 포토월 */
+  .photo { left: 1430px; top: 880px; width: 380px; height: 390px; background: #EADFF7; color: #4A2D6E; }
+  .wall { position: absolute; left: 40px; right: 40px; bottom: 50px; height: 150px; border-radius: 14px; background: repeating-linear-gradient(45deg, #9B78C9 0 18px, #B79BE0 18px 36px); }
+  /* 카페 */
+  .cafe { left: 1850px; top: 880px; width: 520px; height: 390px; background: #DDF0CF; color: #24461A; }
+  .tables { position: absolute; left: 50px; right: 50px; top: 150px; bottom: 40px; background-image: radial-gradient(circle, #6FB04F 26px, transparent 27px); background-size: 105px 100px; }
+  /* 입구 */
+  .door { position: absolute; left: 1010px; top: 1296px; width: 200px; height: 34px; background: #EFEBE2; }
+  .enter { position: absolute; left: 960px; top: 1336px; width: 300px; text-align: center; font-family: 'DM Mono', monospace; font-weight: 500; font-size: 28px; letter-spacing: .25em; color: #2A2733; }
+  .enter::before { content: "▲"; display: block; font-size: 34px; color: #E0452B; margin-bottom: 4px; }
+  .here { position: absolute; left: 1088px; top: 1236px; width: 44px; height: 44px; border-radius: 50%; background: #E0452B; box-shadow: 0 0 0 12px rgba(224,69,43,.25); }
+  /* 머리 */
+  .head { position: absolute; left: 150px; top: 54px; display: flex; align-items: baseline; gap: 28px; }
+  .head b { font-weight: 900; font-size: 96px; letter-spacing: -.04em; }
+  .head span { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 30px; letter-spacing: .22em; color: #6A6573; text-transform: uppercase; }
+  .day { position: absolute; right: 150px; top: 78px; font-family: 'DM Mono', monospace; font-size: 30px; letter-spacing: .18em; color: #6A6573; }
+  .day b { color: #1D1B22; font-weight: 500; }
+</style>
+<div id="m">
+  <div class="head"><b>Summit 2026</b><span>Venue map · Hall C</span></div>
+  <div class="day"><b>DAY 1</b> · 9:00 – 18:00</div>
+  <div class="bld"></div>
+  <div class="zone stage"><span class="tag">1</span><h3>Main Stage</h3><p>Keynotes · 10:00</p><div class="plat"></div><div class="seats"></div></div>
+  <div class="zone expo"><span class="tag">2</span><h3>Expo Hall</h3><p>Booths A1 – A12</p>
+    <div class="booths"><div>A1</div><div>A2</div><div>A3</div><div>A4</div><div>A5</div><div class="hl">A6</div><div>A7</div><div>A8</div><div>A9</div><div>A10</div><div>A11</div><div>A12</div></div></div>
+  <div class="zone ws"><span class="tag">3</span><h3>Workshops</h3><p>Rooms 1 – 3</p><div class="rooms"><div>Room 1<i>DESIGN</i></div><div>Room 2<i>AUDIO</i></div><div>Room 3<i>LIVE</i></div></div></div>
+  <div class="zone reg"><span class="tag">4</span><h3>Registration</h3><p>Badges · Info</p><div class="desk">CHECK-IN</div></div>
+  <div class="zone photo"><span class="tag">5</span><h3>Photo Wall</h3><p>Share #Summit26</p><div class="wall"></div></div>
+  <div class="zone cafe"><span class="tag">6</span><h3>Café</h3><p>Lunch 12:30</p><div class="tables"></div></div>
+  <div class="door"></div><div class="enter">ENTRANCE</div><div class="here"></div>
+</div>
+<script>document.fonts.ready.then(() => window.__ok = true);</script>

@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- 19편 What's New 썸네일 — ?v=a|b|c. 1280×720(×2). 본편(어두운 바탕 + 기운 화면 + 큰 대문자)과 달라 보이게, 그러나 차분하게 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<style>
+  :root { --a1: #FFC94D; --a2: #FF5E8A; --ink: #0D0C10; }
+  body { margin: 0; }
+  .t { position: relative; width: 1280px; height: 720px; overflow: hidden; font-family: var(--disp); display: none; }
+  .grad { background: linear-gradient(90deg, var(--a1), var(--a2)); -webkit-background-clip: text; color: transparent; }
+  .mono { font-family: var(--mono); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+
+  .pill { display: inline-block; font-family: var(--mono); font-weight: 500; font-size: 24px; letter-spacing: .12em; padding: 8px 16px 7px; border-radius: 999px; }
+
+  /* A — 어두운 바탕: 왼쪽 글, 오른쪽 실제 화면 두 장 */
+  #a { background: radial-gradient(ellipse 70% 80% at 100% 0%, rgba(255,94,138,.18), transparent 60%), var(--ink); color: #F2EEE4; }
+  #a .pill { position: absolute; left: 64px; top: 72px; color: #141414; background: linear-gradient(90deg, var(--a1), var(--a2)); }
+  #a .h { position: absolute; left: 60px; top: 150px; font-weight: 800; font-size: 118px; line-height: .95; letter-spacing: -.035em; }
+  #a .s { position: absolute; left: 64px; bottom: 74px; font-size: 32px; font-weight: 500; color: #B9B4A8; line-height: 1.4; }
+  #a .s b { color: #F2EEE4; font-weight: 600; }
+  #a .p1 { position: absolute; right: -30px; top: 120px; width: 640px; border-radius: 16px; box-shadow: 0 24px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(242,238,228,.16); }
+  #a .p2 { position: absolute; right: 70px; top: 360px; width: 440px; border-radius: 16px; box-shadow: 0 24px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(242,238,228,.16); }
+
+  /* B — 크림 바탕 + 어두운 판 */
+  #b { background: #F2EEE4; color: #141414; }
+  #b .pill { position: absolute; left: 64px; top: 72px; color: #F2EEE4; background: #141414; }
+  #b .h { position: absolute; left: 58px; top: 150px; font-weight: 800; font-size: 112px; line-height: .95; letter-spacing: -.035em; }
+  #b .bar { position: absolute; left: 64px; top: 390px; width: 220px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--a1), var(--a2)); }
+  #b .s { position: absolute; left: 64px; top: 440px; font-size: 34px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+  #b .panel { position: absolute; right: 0; top: 0; bottom: 0; width: 560px; background: #111014; }
+  #b .panel .p1 { position: absolute; left: 40px; top: 150px; width: 640px; border-radius: 14px; box-shadow: 0 0 0 1px rgba(242,238,228,.14); }
+  #b .panel .p2 { position: absolute; left: 90px; top: 380px; width: 420px; border-radius: 14px; box-shadow: 0 0 0 1px rgba(242,238,228,.14); }
+
+  /* C — 그라데이션 글자를 크게(기능 자체가 그림) */
+  #c { background: radial-gradient(ellipse 80% 90% at 70% 40%, #2A1638, #0D0C10 70%); color: #F2EEE4; }
+  #c .pill { position: absolute; left: 64px; top: 66px; color: #F2EEE4; border: 2px solid rgba(242,238,228,.35); }
+  #c .big { position: absolute; left: 56px; top: 170px; font-weight: 900; font-stretch: 108%; font-size: 150px; line-height: .92; letter-spacing: -.035em; }
+  #c .s { position: absolute; left: 64px; bottom: 70px; font-size: 32px; font-weight: 500; color: #B9B4A8; }
+  #c .s b { color: #F2EEE4; font-weight: 600; }
+  #c .shape { position: absolute; right: 70px; bottom: 60px; width: 360px; height: 150px; border-radius: 75px; background: #5E6AD2; transform: skewX(-24deg); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+
+  /* D — A 다듬은 판: 어두운 바탕 · 실제 4K 화면(슬라이드 + Update output 단추) · 모서리마다 둥글기 + 기울이기를 그린 상자 */
+  #d { background: #0B0A0F; color: #F2EEE4; }
+  #d .glow { position: absolute; inset: 0; background:
+      radial-gradient(ellipse 52% 60% at 88% 18%, rgba(255,94,138,.30), transparent 62%),
+      radial-gradient(ellipse 40% 55% at 62% 96%, rgba(255,201,77,.16), transparent 60%),
+      radial-gradient(ellipse 50% 70% at 0% 0%, rgba(94,106,210,.16), transparent 60%); }
+  #d .noise { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"); }
+  #d .cols { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(242,238,228,.045) 1px, transparent 1px); background-size: calc(100% / 6) 100%; }
+  #d .pill { position: absolute; left: 64px; top: 64px; color: #141414; background: linear-gradient(90deg, var(--a1), var(--a2)); font-size: 22px; padding: 9px 16px 8px; box-shadow: 0 6px 24px rgba(255,94,138,.35); }
+  #d .h { position: absolute; left: 58px; top: 118px; font-weight: 800; font-size: 158px; line-height: .9; letter-spacing: -.045em; }
+  #d .h .grad { padding-right: 8px; }
+  #d .list { position: absolute; left: 66px; top: 470px; display: grid; gap: 14px; }
+  #d .list div { display: flex; align-items: baseline; gap: 16px; font-size: 33px; font-weight: 650; letter-spacing: -.012em; color: #F2EEE4; }
+  #d .list i { font-style: normal; font-family: var(--mono); font-weight: 500; font-size: 20px; letter-spacing: .08em; color: #FF8A5C; transform: translateY(-4px); }
+  #d .scr { position: absolute; left: 600px; top: 86px; width: 640px; height: 360px; border-radius: 18px; overflow: hidden;
+      background: url(media/th-canvas-clean.png) 12% 38% / 150% auto no-repeat, #1A1028; box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(242,238,228,.14), 0 0 120px rgba(255,94,138,.18); }
+  #d .scr::after { content: ""; position: absolute; inset: 0; border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  #d .btn { position: absolute; left: 556px; top: 58px; width: 293px; height: 38px; border-radius: 7px; background: url(media/th-btn.png) center / cover;
+      box-shadow: 0 16px 36px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.18), 0 0 40px rgba(94,106,210,.55); transform: scale(1.18); transform-origin: left top; }
+  #d .tool { position: absolute; left: 770px; top: 388px; width: 440px; height: 270px; border-radius: 18px; background: rgba(18,15,26,.92);
+      box-shadow: 0 40px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(242,238,228,.14); backdrop-filter: blur(6px); }
+  #d .tool svg { position: absolute; inset: 0; }
+
+  #d .city { position: absolute; left: 560px; top: 96px; width: 700px; height: 394px; border-radius: 18px; overflow: hidden;
+      background: url(media/th-city.jpg) center / cover; box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(242,238,228,.14), 0 0 120px rgba(255,94,138,.18); transform: rotate(-2deg); }
+  #d .fr { position: absolute; border: 4px solid #FF5E8A; border-radius: 10px; box-shadow: 0 0 0 2000px rgba(0,0,0,0), 0 0 24px rgba(255,94,138,.6); }
+  #d .fr i { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #FFC94D, #FF5E8A);
+      color: #141414; font: 500 18px var(--mono); font-style: normal; display: flex; align-items: center; justify-content: center; }
+  #d .f1 { left: 60px; top: 170px; width: 190px; height: 107px; }
+  #d .f2 { left: 205px; top: 42px; width: 200px; height: 112px; border-color: #FFC94D; }
+  #d .f2 i, #d .f3 i { }
+  #d .f3 { left: 545px; top: 195px; width: 120px; height: 120px; border-radius: 50%; border-color: #FF8A5C; }
+  #d .f3 i { left: 0; top: -10px; }
+  #d .path { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #d .list { top: 470px; }
+  #d .h { font-size: 140px; }
+  #d .city { left: 548px; }
+  #d .list div b { font-size: 76px; font-weight: 800; letter-spacing: -.04em; }
+  #d .list div i { font-size: 22px; transform: translateY(-14px); }
+  #d .list div.sm { font-size: 30px; font-weight: 500; color: #B9B4A8; }
+</style>
+<div id="a" class="t">
+  <div class="pill">LAYERCUE 0.9.14</div>
+  <div class="h">What's<br><span class="grad">new</span></div>
+  <div class="s"><b>Update output</b><br>Gradient text · Shape handles</div>
+  <img class="p1" src="media/th-title.png"><img class="p2" src="media/th-shape.png">
+</div>
+<div id="b" class="t">
+  <div class="pill">LAYERCUE 0.9.14</div>
+  <div class="h">What's<br>new</div>
+  <div class="bar"></div>
+  <div class="s">Update output,<br>gradient text,<br>shape handles.</div>
+  <div class="panel"><img class="p1" src="media/th-title.png"><img class="p2" src="media/th-shape.png"></div>
+</div>
+<div id="c" class="t">
+  <div class="pill">WHAT'S NEW · 0.9.14</div>
+  <div class="big"><span class="grad">Gradient</span><br>text &amp; more</div>
+  <div class="s"><b>Update output</b> · shape handles · auto-dismiss bar</div>
+  <div class="shape"></div>
+</div>
+<div id="d" class="t">
+  <div class="glow"></div><div class="cols"></div><div class="noise"></div>
+  <div class="city">
+    <div class="fr f1"><i>1</i></div><div class="fr f2"><i>2</i></div><div class="fr f3 circ"><i>3</i></div>
+    <svg class="path" viewBox="0 0 700 394"><path d="M 155 224 C 190 150, 240 105, 305 98 S 560 160, 600 250" fill="none" stroke="#FFF" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".9"/></svg>
+  </div>
+  <div class="pill">LAYERCUE 0.9.15</div>
+  <div class="h">What's<br><span class="grad">new</span></div>
+  <div class="list"><div><i>NEW</i><b class="grad">Framing</b></div><div class="sm">One picture, a moving camera.</div></div>
+</div>
+<script>const v = new URLSearchParams(location.search).get("v") || "a"; document.getElementById(v).style.display = "block";</script>

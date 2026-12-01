@@ -1,0 +1,764 @@
+{
+ "_note": "20편 What's New 0.9.15 — 프레이밍(가상의 항구 도시 Port Alva 항공 사진 위에서 장마다 틀 · 넘기면 카메라 이동). Rec 4K 녹화, s3 은 Stage Monitor 녹화(관객 화면).",
+ "title_sec": 6.0,
+ "lead": 0.45,
+ "gap": 0.42,
+ "pre": 1.0,
+ "rec_t0": 1.0,
+ "segments": {
+  "s1": {
+   "card": {
+    "pre": 0.8,
+    "until": {
+     "line": 1,
+     "at": 4.3
+    }
+   },
+   "setup": [
+    {
+     "mcp": [
+      {
+       "op": "clear",
+       "layer": "all"
+      },
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "select",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "sleep": 1.0
+    },
+    {
+     "mouse": [
+      "jump",
+      3500,
+      1900
+     ]
+    }
+   ],
+   "events": [
+    {
+     "line": 2,
+     "at": 4.9,
+     "mouse": [
+      "rclick",
+      648,
+      994
+     ]
+    },
+    {
+     "line": 2,
+     "at": 6.0,
+     "mouse": [
+      "move",
+      792,
+      1354
+     ]
+    },
+    {
+     "line": 2,
+     "at": 6.6,
+     "hl": "fmenu",
+     "lbl": [
+      "Framing",
+      ""
+     ],
+     "lblSide": "left",
+     "dur": 1.3,
+     "exact": true,
+     "nosync": true
+    },
+    {
+     "line": 2,
+     "at": 6.9,
+     "mouse": [
+      "move",
+      1056,
+      1354
+     ]
+    },
+    {
+     "line": 2,
+     "at": 7.6,
+     "mouse": [
+      "click",
+      1229,
+      1354
+     ]
+    },
+    {
+     "line": 2,
+     "at": 5.6,
+     "beat": [
+      446,
+      809,
+      1018,
+      991
+     ],
+     "lbl": [
+      "Framing",
+      ""
+     ],
+     "dur": 3.0
+    },
+    {
+     "line": 3,
+     "at": 0.2,
+     "mouse": [
+      "jump",
+      3500,
+      1900
+     ]
+    },
+    {
+     "line": 3,
+     "at": 0.5,
+     "hl": "dots",
+     "lbl": [
+      "Same picture",
+      "one group"
+     ],
+     "lblSide": "below",
+     "dur": 3.6,
+     "exact": true
+    }
+   ]
+  },
+  "s2": {
+   "card": {
+    "pre": 2.4,
+    "until": {
+     "line": 1,
+     "at": 0.0
+    }
+   },
+   "setup": [
+    {
+     "mouse": [
+      "jump",
+      3500,
+      1900
+     ]
+    }
+   ],
+   "events": [
+    {
+     "line": 1,
+     "at": -0.9,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "select",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "line": 1,
+     "at": 0.2,
+     "mouse": [
+      "click",
+      288,
+      2119
+     ]
+    },
+    {
+     "line": 1,
+     "at": 1.6,
+     "mouse": [
+      "dbl",
+      2400,
+      1680
+     ]
+    },
+    {
+     "line": 1,
+     "at": 3.0,
+     "hl": "hint",
+     "lbl": [
+      "Frame on canvas",
+      ""
+     ],
+     "lblSide": "below",
+     "dur": 2.2,
+     "exact": true
+    },
+    {
+     "line": 2,
+     "at": 0.1,
+     "mouse": [
+      "wheel",
+      1469,
+      1272,
+      4
+     ]
+    },
+    {
+     "line": 2,
+     "at": 1.5,
+     "mouse": [
+      "drag",
+      1680,
+      1200,
+      2330,
+      1145
+     ]
+    },
+    {
+     "line": 3,
+     "at": 0.2,
+     "key": [
+      53
+     ]
+    },
+    {
+     "line": 3,
+     "at": 0.6,
+     "mouse": [
+      "jump",
+      3500,
+      1900
+     ]
+    },
+    {
+     "line": 3,
+     "at": 1.4,
+     "hl": "list2",
+     "lbl": [
+      "Its own frame",
+      ""
+     ],
+     "lblSide": "right",
+     "dur": 2.2,
+     "exact": true
+    },
+    {
+     "line": 2,
+     "at": 0.2,
+     "beat": "frame",
+     "lbl": [
+      "Frame it",
+      ""
+     ],
+     "dur": 3.0
+    },
+    {
+     "line": 4,
+     "at": 2.2,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "zoomAdd",
+       "n": 2,
+       "cx": 0.84,
+       "cy": 0.64,
+       "zoom": 3.0
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 3.0,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "zoomAdd",
+       "n": 3,
+       "cx": 0.501,
+       "cy": 0.24,
+       "zoom": 2.4
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 3.8,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "zoomAdd",
+       "n": 4,
+       "cx": 0.618,
+       "cy": 0.55,
+       "zoom": 2.6
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 4.6,
+     "hl": "list345",
+     "lbl": [
+      "Added by your AI app",
+      ""
+     ],
+     "lblSide": "right",
+     "dur": 2.6,
+     "exact": true
+    }
+   ]
+  },
+  "s3": {
+   "card": {
+    "pre": 2.2,
+    "until": {
+     "line": 1,
+     "at": 0.9
+    }
+   },
+   "stage": true,
+   "tail": 30.0,
+   "setup": [
+    {
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "output",
+       "on": true
+      },
+      {
+       "op": "present",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "sleep": 2.5
+    }
+   ],
+   "events": [
+    {
+     "line": 1,
+     "at": 2.6,
+     "mcp": [
+      {
+       "op": "next"
+      }
+     ]
+    },
+    {
+     "line": 2,
+     "at": 0.1,
+     "mcp": [
+      {
+       "op": "next"
+      }
+     ]
+    },
+    {
+     "line": 2,
+     "at": 9.0,
+     "mcp": [
+      {
+       "op": "next"
+      }
+     ]
+    },
+    {
+     "line": 2,
+     "at": -0.3,
+     "beat": [
+      240,
+      105,
+      3360,
+      1890
+     ],
+     "lbl": [
+      "Audience screen",
+      ""
+     ],
+     "dur": 3.0
+    },
+    {
+     "line": 1,
+     "at": 2.3,
+     "beat": [
+      240,
+      105,
+      3360,
+      1890
+     ],
+     "lbl": [
+      "Audience screen",
+      ""
+     ],
+     "dur": 3.0
+    },
+    {
+     "line": 2,
+     "at": 16.0,
+     "mcp": [
+      {
+       "op": "next"
+      }
+     ]
+    },
+    {
+     "line": 2,
+     "at": 24.5,
+     "mcp": [
+      {
+       "op": "next"
+      }
+     ]
+    }
+   ]
+  },
+  "s4": {
+   "card": {
+    "pre": 2.4,
+    "until": {
+     "line": 1,
+     "at": 0.0
+    }
+   },
+   "setup": [
+    {
+     "mcp": [
+      {
+       "op": "clear",
+       "layer": "all"
+      }
+     ]
+    },
+    {
+     "mouse": [
+      "jump",
+      3500,
+      1900
+     ]
+    }
+   ],
+   "events": [
+    {
+     "line": 1,
+     "at": -0.6,
+     "mouse": [
+      "click",
+      192,
+      739
+     ]
+    },
+    {
+     "line": 1,
+     "at": 2.0,
+     "hl": "movesec",
+     "lbl": [
+      "Move time",
+      ""
+     ],
+     "lblSide": "above",
+     "dur": 2.6,
+     "exact": true
+    },
+    {
+     "line": 1,
+     "at": 2.2,
+     "mouse": [
+      "dbl",
+      1188,
+      2030
+     ]
+    },
+    {
+     "line": 1,
+     "at": 3.3,
+     "key": [
+      0,
+      true
+     ]
+    },
+    {
+     "line": 1,
+     "at": 3.5,
+     "type": "1.6",
+     "gap": 0.12
+    },
+    {
+     "line": 1,
+     "at": 4.1,
+     "key": [
+      36
+     ]
+    },
+    {
+     "line": 2,
+     "at": 0.0,
+     "mouse": [
+      "click",
+      1298,
+      2030
+     ]
+    },
+    {
+     "line": 2,
+     "at": 1.1,
+     "mouse": [
+      "move",
+      1512,
+      1927
+     ]
+    },
+    {
+     "line": 2,
+     "at": 1.8,
+     "mouse": [
+      "move",
+      1481,
+      1990
+     ]
+    },
+    {
+     "line": 2,
+     "at": 2.5,
+     "mouse": [
+      "move",
+      1526,
+      2054
+     ]
+    },
+    {
+     "line": 2,
+     "at": 3.2,
+     "mouse": [
+      "move",
+      1531,
+      2119
+     ]
+    },
+    {
+     "line": 2,
+     "at": 4.0,
+     "mouse": [
+      "click",
+      1526,
+      2054
+     ]
+    },
+    {
+     "line": 3,
+     "at": 0.2,
+     "mouse": [
+      "move",
+      1358,
+      2030
+     ]
+    },
+    {
+     "line": 3,
+     "at": 0.8,
+     "hl": "link",
+     "lbl": [
+      "Link",
+      ""
+     ],
+     "lblSide": "above",
+     "dur": 2.6,
+     "exact": true
+    }
+   ]
+  },
+  "s5": {
+   "card": {
+    "pre": 2.4,
+    "until": {
+     "line": 1,
+     "at": 0.0
+    }
+   },
+   "setup": [
+    {
+     "mouse": [
+      "jump",
+      3500,
+      1900
+     ]
+    }
+   ],
+   "events": [
+    {
+     "line": 1,
+     "at": -0.6,
+     "mouse": [
+      "click",
+      192,
+      950
+     ]
+    },
+    {
+     "line": 1,
+     "at": 1.2,
+     "mouse": [
+      "click",
+      1003,
+      2030
+     ]
+    },
+    {
+     "line": 1,
+     "at": 2.8,
+     "mouse": [
+      "click",
+      3422,
+      1164
+     ]
+    },
+    {
+     "line": 1,
+     "at": 3.6,
+     "hl": "shape",
+     "lbl": [
+      "Circle",
+      ""
+     ],
+     "lblSide": "below",
+     "dur": 1.8,
+     "exact": true
+    },
+    {
+     "line": 2,
+     "at": 0.2,
+     "mouse": [
+      "slowdrag",
+      2940,
+      1685,
+      3216,
+      1685
+     ]
+    },
+    {
+     "line": 2,
+     "at": 2.4,
+     "hl": "soft",
+     "lbl": [
+      "Background blur",
+      "edge softness"
+     ],
+     "lblSide": "above",
+     "dur": 2.4,
+     "exact": true
+    },
+    {
+     "line": 3,
+     "at": 0.4,
+     "hl": "csize",
+     "lbl": [
+      "Circle size",
+      ""
+     ],
+     "lblSide": "below",
+     "dur": 2.6,
+     "exact": true
+    },
+    {
+     "line": 3,
+     "at": 3.8,
+     "mouse": [
+      "click",
+      3730,
+      209
+     ]
+    }
+   ]
+  },
+  "s6": {
+   "card": {
+    "pre": 2.4,
+    "until": {
+     "line": 1,
+     "at": 0.0
+    }
+   },
+   "setup": [
+    {
+     "sh": "python3 a6text.py"
+    },
+    {
+     "sleep": 1.0
+    },
+    {
+     "mouse": [
+      "jump",
+      3500,
+      1900
+     ]
+    }
+   ],
+   "events": [
+    {
+     "line": 1,
+     "at": -0.6,
+     "mouse": [
+      "click",
+      192,
+      950
+     ]
+    },
+    {
+     "line": 1,
+     "at": 0.6,
+     "hl": "a6text",
+     "lbl": [
+      "Shows after the move",
+      ""
+     ],
+     "lblSide": "above",
+     "dur": 2.6,
+     "exact": true
+    },
+    {
+     "line": 1,
+     "at": -0.2,
+     "beat": "frame",
+     "lbl": [
+      "Spotlight",
+      ""
+     ],
+     "dur": 3.0
+    },
+    {
+     "line": 2,
+     "at": 0.4,
+     "mouse": [
+      "jump",
+      3500,
+      1900
+     ]
+    },
+    {
+     "line": 2,
+     "at": 2.0,
+     "hl": "list456",
+     "lbl": [
+      "Dotted line",
+      "same group"
+     ],
+     "lblSide": "right",
+     "dur": 3.2,
+     "exact": true
+    }
+   ]
+  }
+ }
+}

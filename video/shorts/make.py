@@ -127,7 +127,7 @@ def make(sp, idx):
     # ── 글판
     hook = f'<div class="p hook" id="hook"><div class="k">[ LAYERCUE ]</div><div class="a">{sp["hook"][0]}</div><div class="b">{sp["hook"][1]}</div></div>'
     th = sp.get("theme", "")     # 21(What's New): 본편 카드 A 결 — 둥근 알약 · 앰버 → 핑크 · 문장 대소문자
-    pill = (lambda i: f'<div class="pl">NEW {i + 1:02d}</div>') if th == "whatsnew" else (lambda i: "")
+    pill = (lambda i: f'<div class="pl">{sp.get("pill", "NEW")} {i + 1:02d}</div>') if th == "whatsnew" else (lambda i: "")     # 22: STEP 01…
     ws = "".join(f'<div class="p word" id="w{i+1}">{pill(i)}<div class="w">{html.escape(b["w"])}</div><div class="s">{b["s"]}</div></div>' for i, b in enumerate(sp["beats"]))
     rc = '<div class="p recap" id="recap">' + "".join(f'<div class="{"h" if i % 2 else ""}">{html.escape(w)}.</div>' for i, w in enumerate(words)) + "</div>"
     tag = f'<div class="p tag" id="tag">{sp.get("tag_html") or f"FULL TUTORIAL · <b>LAYERCUE FROM ZERO · EP {ep:02d}</b>"}</div>'

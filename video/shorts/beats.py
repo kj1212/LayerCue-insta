@@ -15,8 +15,8 @@ def beats(ep):
             ln = next((l for l in seg["lines"] if l["n"] == ev.get("line", 1)), None)
             if not ln: continue
             t = ln["t"] + ev.get("at", 0.0); v = round(t - seg["start"] + PRE + R0, 2)
-            if "hl" in ev and rec.exists():
-                r = ev["hl"]; r = RG.get(r, r) if isinstance(r, str) else r
+            if ("hl" in ev or "beat" in ev) and rec.exists():     # beat: 숏츠에만 쓰는 장면(본편에는 테를 안 그린다 — 20편)
+                r = ev.get("hl", ev.get("beat")); r = RG.get(r, r) if isinstance(r, str) else r
                 out.append({"seg": seg["id"], "chapter": seg["chapter"], "rec": str(rec.relative_to(V)), "v": v,
                             "dur": ev.get("dur", 0), "region": r, "lbl": ev.get("lbl", ["", ""]), "line": ln["text"]})
     return out

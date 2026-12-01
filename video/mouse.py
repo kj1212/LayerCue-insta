@@ -168,6 +168,13 @@ class M:
             e = Quartz.CGEventCreateScrollWheelEvent(None, Quartz.kCGScrollEventUnitLine, 1, step)
             Quartz.CGEventPost(Quartz.kCGHIDEventTap, e); time.sleep(0.03)
 
+    def wheel(self, px, py, lines=4, gap=0.12, dur=0.6):
+        """20편: 한 줄씩 천천히 굴린다(양수 = 위로 · 프레이밍 틀 확대) — scroll 은 5 줄씩이라 한 번에 2.7 배가 뛰었다."""
+        self.move(px, py, dur); time.sleep(0.1)
+        for _ in range(abs(int(lines))):
+            e = Quartz.CGEventCreateScrollWheelEvent(None, Quartz.kCGScrollEventUnitLine, 1, 1 if lines > 0 else -1)
+            Quartz.CGEventPost(Quartz.kCGHIDEventTap, e); time.sleep(gap)
+
     def hold(self, px, py, sec=1.0, dur=0.6):
         """눌러서 sec 초 머문 뒤 뗀다(칩 길게 누르기)."""
         self.move(px, py, dur); time.sleep(0.1)
