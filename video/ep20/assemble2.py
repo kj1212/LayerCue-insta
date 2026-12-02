@@ -230,7 +230,7 @@ def timeline():
         for e in SL["segments"].get(seg["id"], {}).get("events", []):
             t = round(ev_time(seg, e), 3)
             ln = next(l for l in seg["lines"] if l["n"] == e.get("line", 1))
-            if "lbl" in e:
+            if "lbl" in e and "beat" not in e:     # beat = 숏츠에만 쓰는 장면 — 본편에는 이름표를 안 단다
                 f = f"lbl-{len(parts):03d}.png"; parts.append({"kind": "lbl", "file": f, "args": [e["lbl"][0], e["lbl"][1], e.get("lblColor", "")]}); pending.append(("lbl", seg, e, t, ln, f))
             if "hl" in e: pending.append(("hl", seg, e, t, ln, None))
             if "cap" in e:

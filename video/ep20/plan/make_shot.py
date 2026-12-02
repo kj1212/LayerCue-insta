@@ -77,13 +77,27 @@ S = {
    hl(5, 4.2, "list345", "Added by your AI app", "", 2.6, "right"),
   ]},
  # 관객 화면만 — 지명 글상자 넣기 · 영상 장 옮기기(names.py)는 녹화 전에
- "s4": {"card": CARD(2.4, 0.0), "stage": True,
-  "setup": [{"sh": "python3 names.py"}, {"mcp": [{"op": "usePt", "name": "Port Alva tour"}, {"op": "output", "on": True}, {"op": "present", "n": 1}]}, {"sleep": 2.5}],
+ "s4": {"card": CARD(2.4, 0.0), "stage": True, "tail": 8.0,
+  # 4판: 다시 녹화할 때 멈춤을 만든다(s3 뒤 상태 — 광장 · 등대 · 공원(원) · 박물관 + 지명 · 영상은 5번)
+  "setup": [{"mcp": [{"op": "clear", "layer": "all"}, {"op": "usePt", "name": "Port Alva tour"},
+                     {"op": "zoomAdd", "n": 1, "cx": 0.238, "cy": 0.54, "zoom": 2.2},
+                     {"op": "zoomAdd", "n": 2, "cx": 0.84, "cy": 0.64, "zoom": 3.0},
+                     {"op": "zoomAdd", "n": 3, "cx": 0.501, "cy": 0.24, "zoom": 2.4, "shape": "circle", "circleSize": 90},
+                     {"op": "zoomAdd", "n": 4, "cx": 0.618, "cy": 0.55, "zoom": 2.6}]},
+            {"sh": "python3 names.py"}, {"mcp": [{"op": "usePt", "name": "Port Alva tour"}, {"op": "output", "on": True}, {"op": "present", "n": 1}]}, {"sleep": 2.5}],
   "events": [
    {"line": 1, "at": 1.5, "mcp": [{"op": "next"}]},
    beat(2, 0.0, STAGE, "Glide"),
    {"line": 3, "at": 0.0, "mcp": [{"op": "next"}]},
    beat(3, 0.4, STAGE, "Pull back, move in"),
+   # 사용자 2026-12-01 「역동적으로 팍팍 여기저기」 — 1 초 간격으로 계속 옮겨 다닌다(이동 한 번 ≈ 0.8 s)
+   *[{"line": 4, "at": t, "mcp": [{"op": "usePt", "name": "Port Alva tour"}, {"op": "present", "n": n}]} for t, n in
+     ((1.0, 4), (2.1, 6), (3.2, 2), (4.3, 1), (5.4, 3))],
+   beat(4, 0.8, STAGE, "Keep going"),
+   # 꼬리(본편 밖, 숏츠용): 더 빠르게 이곳저곳
+   *[{"line": 4, "at": t, "mcp": [{"op": "usePt", "name": "Port Alva tour"}, {"op": "present", "n": n}]} for t, n in
+     ((7.4, 4), (8.4, 2), (9.4, 6), (10.4, 1), (11.4, 3), (12.4, 4))],
+   beat(4, 7.2, STAGE, "Anywhere"),
   ]},
  "s5": {"card": CARD(2.4, 0.0), "stage2": True, "setup": [{"mcp": [{"op": "usePt", "name": "Port Alva tour"}, {"op": "output", "on": True}, {"op": "present", "n": 3}]}, {"sleep": 1.5},
                                            {"mouse": SHOW}, {"sleep": 1.2}, AWAY],
@@ -92,7 +106,6 @@ S = {
    {"line": 2, "at": 1.2, "mouse": C(1145, 414)},
    {"line": 3, "at": 2.0, "mouse": C(970, 414)},
    {"line": 3, "at": 2.6, **AWAY},
-   hl(3, 3.6, "dotline", "Dotted line", "same group", 2.8),
   ]},
  "s6": {"card": CARD(2.4, 0.0), "setup": [{"mcp": [{"op": "clear", "layer": "all"}, {"op": "usePt", "name": "Port Alva tour"}, {"op": "select", "n": 3}]}, {"sleep": 0.5},
                                           {"mouse": EDIT}, {"sleep": 1.2}, {"mouse": C(80, 308)}, {"sleep": 0.8}, AWAY],     # 편집기는 마지막에 고친 장을 연다 — 목록에서 3번(등대)을 누른다

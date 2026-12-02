@@ -45,6 +45,8 @@
   카메라가 구시가 광장으로 미끄러지듯 옮겨 가고, 도착하면 이름이 나타나요.
 - Next, the lighthouse. A long jump pulls back first, then moves in.  
   다음은 등대. 먼 거리는 먼저 물러났다가 다가가요.
+- Then keep going: the park, the museum, back to the square, the whole city. Every click is a camera move.  
+  계속 가 봐요. 공원, 박물관, 다시 광장, 도시 전체. 클릭할 때마다 카메라가 움직여요.
 
 ## Go anywhere
 

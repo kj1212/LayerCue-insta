@@ -80,10 +80,32 @@ def big(take="s3"):
 
 
 
+def pip(take="s5"):
+    """5판(사용자 「움직이는 게 핵심」): 관객 화면을 크게(big) 깔고, 운영 화면(누르는 손)을 오른쪽 아래 작은 창으로."""
+    big(take)
+    op = R / f"{take}.patched.mp4"
+    if not op.exists(): op = R / "orig" / f"{take}.mp4"
+    PX, PY, PW = 2280, 1240, 1240; PH = PW * 9 // 16
+    top = Image.new("RGBA", (3840, 2160), (0, 0, 0, 0)); d = ImageDraw.Draw(top)
+    sh = Image.new("RGBA", (3840, 2160), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([PX - 6, PY + 14, PX + PW + 6, PY + PH + 26], 26, fill=(0, 0, 0, 170))
+    top = Image.alpha_composite(top, sh.filter(ImageFilter.GaussianBlur(22))); d = ImageDraw.Draw(top)
+    hole = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); top.paste(hole, (PX, PY))
+    d.rounded_rectangle([PX, PY, PX + PW - 1, PY + PH - 1], 24, outline=(242, 238, 228, 230), width=4)
+    chip(d, top, PX + 22, PY + 20, ImageFont.truetype("/Users/kj1212/projects/LayerCue/qml/assets/fonts/DMMono-Medium.ttf", 30), "OPERATOR")
+    top.save(R / "pip-top.png")
+    m = Image.new("L", (PW, PH), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, PW - 1, PH - 1], 24, fill=255); m.save(R / "pip-mask.png")
+    bigf = R / f"{take}.big.mp4"; (R / f"{take}.mp4").replace(bigf)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(bigf), "-i", str(op), "-loop", "1", "-i", str(R / "pip-mask.png"), "-loop", "1", "-i", str(R / "pip-top.png"),
+                    "-filter_complex", f"[1:v]scale={PW}:{PH}:flags=lanczos,format=yuva420p[o];[2:v]format=gray[m];[o][m]alphamerge[a];[0:v][a]overlay={PX}:{PY}:shortest=1[b];[b][3:v]overlay=0:0:shortest=1[out]",
+                    "-map", "[out]", "-c:v", "h264_videotoolbox", "-b:v", "50M", "-pix_fmt", "yuv420p", "-r", "30", str(R / f"{take}.mp4")], check=True)
+    print("pip", take)
+
+
 if __name__ == "__main__":
     # 3판: s4 = 관객 화면 크게(big) · s5 = 운영 화면에 관객 화면을 큰 작은 창으로(같은 시각에 함께 녹화한 s5-stage)
     import sys
     if "s4" in sys.argv[1:]: big("s4")
+    if "s5pip" in sys.argv[1:]: pip("s5")
     if "s5" in sys.argv[1:]:
         d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(R / "s5.patched.mp4" if (R / "s5.patched.mp4").exists() else R / "s5.mp4")], capture_output=True, text=True).stdout)
         bake("s5", 2440, 130, [(0.0, round(d - 0.1, 2), 0.0)], src_stage="s5-stage.mp4", w=1280)

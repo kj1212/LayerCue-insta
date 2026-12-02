@@ -167,7 +167,15 @@
     },
     {
      "text": "Next, the lighthouse. A long jump pulls back first, then moves in.",
-     "pause": 2.2,
+     "pause": 0.6,
+     "screen": "",
+     "action": "",
+     "caption": "",
+     "keys": ""
+    },
+    {
+     "text": "Then keep going: the park, the museum, back to the square, the whole city. Every click is a camera move.",
+     "pause": 1.6,
      "screen": "",
      "action": "",
      "caption": "",

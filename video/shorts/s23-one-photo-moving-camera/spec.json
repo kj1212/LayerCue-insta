@@ -1,0 +1,65 @@
+{
+ "ep": "20",
+ "i18n": "20b",
+ "num": 23,
+ "slug": "one-photo-moving-camera",
+ "hook_src": 26.9,
+ "title": "Framing (0.9.15)",
+ "hook": [
+  "One photo.",
+  "A moving camera."
+ ],
+ "theme": "whatsnew",
+ "pill": "FRAMING",
+ "hook_vo": "New in LayerCue zero point nine point fifteen: one photo, a moving camera.",
+ "tags": "GLIDE.,ZOOM.,JUMP.",
+ "hook_sub": "New in LayerCue 0.9.15: one photo, a moving camera.",
+ "ep_vo": "The What's New video walks you through it.",
+ "tag_html": "WHAT'S NEW · <b>LAYERCUE 0.9.15</b>",
+ "beats": [
+  {
+   "b": 10,
+   "w": "Glide",
+   "s": "name on <b>arrival</b>",
+   "vo": "Go to the next slide, and the camera glides there. The name appears when it lands."
+  },
+  {
+   "b": 11,
+   "w": "Pull back",
+   "s": "then move <b>in</b>",
+   "vo": "A long jump pulls back first, then moves in."
+  },
+  {
+   "b": 12,
+   "w": "Keep going",
+   "s": "every click a <b>move</b>",
+   "vo": "Keep clicking: the park, the museum, the square. Every click is a camera move."
+  },
+  {
+   "b": 13,
+   "w": "Anywhere",
+   "s": "any <b>order</b>",
+   "vo": "Jump anywhere, in any order, as fast as you like."
+  }
+ ],
+ "id": "s23-one-photo-moving-camera",
+ "lines": [
+  "New in LayerCue zero point nine point fifteen: one photo, a moving camera.",
+  "Go to the next slide, and the camera glides there. The name appears when it lands.",
+  "A long jump pulls back first, then moves in.",
+  "Keep clicking: the park, the museum, the square. Every click is a camera move.",
+  "Jump anywhere, in any order, as fast as you like.",
+  "Glide. Pull back. Keep going. Anywhere.",
+  "The What's New video walks you through it."
+ ],
+ "vo_at": [
+  0.35,
+  5.93,
+  11.61,
+  15.41,
+  20.84,
+  24.69,
+  27.4
+ ],
+ "dur": 34.07
+}

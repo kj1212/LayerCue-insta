@@ -536,7 +536,50 @@
     }
    },
    "stage": true,
+   "tail": 8.0,
    "setup": [
+    {
+     "mcp": [
+      {
+       "op": "clear",
+       "layer": "all"
+      },
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "zoomAdd",
+       "n": 1,
+       "cx": 0.238,
+       "cy": 0.54,
+       "zoom": 2.2
+      },
+      {
+       "op": "zoomAdd",
+       "n": 2,
+       "cx": 0.84,
+       "cy": 0.64,
+       "zoom": 3.0
+      },
+      {
+       "op": "zoomAdd",
+       "n": 3,
+       "cx": 0.501,
+       "cy": 0.24,
+       "zoom": 2.4,
+       "shape": "circle",
+       "circleSize": 90
+      },
+      {
+       "op": "zoomAdd",
+       "n": 4,
+       "cx": 0.618,
+       "cy": 0.55,
+       "zoom": 2.6
+      }
+     ]
+    },
     {
      "sh": "python3 names.py"
     },
@@ -605,6 +648,190 @@
      ],
      "lbl": [
       "Pull back, move in",
+      ""
+     ],
+     "dur": 3.0
+    },
+    {
+     "line": 4,
+     "at": 1.0,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "present",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 2.1,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "present",
+       "n": 6
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 3.2,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "present",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 4.3,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "present",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 5.4,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "present",
+       "n": 3
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 0.8,
+     "beat": [
+      240,
+      105,
+      3360,
+      1890
+     ],
+     "lbl": [
+      "Keep going",
+      ""
+     ],
+     "dur": 3.0
+    },
+    {
+     "line": 4,
+     "at": 7.4,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "present",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 8.4,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "present",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 9.4,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "present",
+       "n": 6
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 10.4,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "present",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 11.4,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "present",
+       "n": 3
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 12.4,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "present",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 7.2,
+     "beat": [
+      240,
+      105,
+      3360,
+      1890
+     ],
+     "lbl": [
+      "Anywhere",
       ""
      ],
      "dur": 3.0
@@ -694,18 +921,6 @@
       3500,
       1900
      ]
-    },
-    {
-     "line": 3,
-     "at": 3.6,
-     "hl": "dotline",
-     "lbl": [
-      "Dotted line",
-      "same group"
-     ],
-     "lblSide": "below",
-     "dur": 2.8,
-     "exact": true
     }
    ]
   },

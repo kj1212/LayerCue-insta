@@ -30,6 +30,7 @@ Task {
             guard let disp = content.displays.first(where: { $0.displayID == did }) else { print("no SCDisplay \(did)"); exit(3) }
             let cfg = SCStreamConfiguration()
             cfg.width = Int((Double(disp.width) * scale).rounded()); cfg.height = Int((Double(disp.height) * scale).rounded())
+            if cfg.width > 3840 { cfg.height = cfg.height * 3840 / cfg.width; cfg.width = 3840 }     // 20편: 5120 은 무거워 빠른 이동에서 0.4 s 씩 멈췄다
             cfg.minimumFrameInterval = CMTime(value: 1, timescale: 30); cfg.showsCursor = k < curs.count ? curs[k] : curs.last!; cfg.queueDepth = 8
             cfg.pixelFormat = kCVPixelFormatType_32BGRA
             let st = SCStream(filter: SCContentFilter(display: disp, excludingWindows: []), configuration: cfg, delegate: nil)

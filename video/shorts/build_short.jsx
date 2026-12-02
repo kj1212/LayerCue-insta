@@ -40,7 +40,9 @@ app.newProject(); P = app.project;
 var win = P.items.addComp("win", 3840, 2100, 1, DUR, 30), recs = {};
 for (var i = 0; i < 4; i++) {
     var b = C.beats[i]; if (!recs[b.rec]) recs[b.rec] = imp(b.rec);
-    var it = recs[b.rec], tin = (i === 0) ? 0 : b.t, tout = (i === 3) ? RT : b.t + b.d;
+    var it = recs[b.rec], tin = (i === 0 && C.hook_src == null) ? 0 : b.t, tout = (i === 3) ? RT : b.t + b.d;
+    if (i === 0 && C.hook_src != null) { var HL = win.layers.add(it); HL.startTime = -C.hook_src; T(HL).property("ADBE Position").setValue([1920, 1020]);
+        HL.inPoint = 0; HL.outPoint = b.t; HL.moveToEnd(); }     // hook_src: 훅 동안 1박 앞부분 대신 녹화의 다른 곳(23: 빠른 이동 끝부분)을 흘린다
     var L = win.layers.add(it); L.startTime = b.t - b.src; T(L).property("ADBE Position").setValue([1920, 1020]);
     var realIn = Math.max(tin, L.startTime); L.inPoint = realIn; L.outPoint = tout; L.moveToEnd();
     if (i === 0 && realIn > 0.01) freeze(win, it, 0, 0, realIn).moveToEnd();

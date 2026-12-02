@@ -89,7 +89,8 @@ def zone(r):
 def rec_dur(p): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)], capture_output=True, text=True).stdout)
 
 def make(sp, idx):
-    ep = int(sp["ep"]); sid = f"s{ep + 2:02d}-{sp['slug']}"; D = H / sid; (D / "audio").mkdir(parents=True, exist_ok=True)
+    ep = int(sp["ep"]); sid = f"s{sp.get('num', ep + 2):02d}-{sp['slug']}"; D = H / sid;     # num: 한 편에 숏츠가 둘이면(20편 → 22 · 23)
+    (D / "audio").mkdir(parents=True, exist_ok=True)
     cand = BT.beats(sp["ep"]); SL = json.load(open(V / f"ep{sp['ep']}" / "shotlist2.json"))
     # ── 목소리
     words = [b["w"] for b in sp["beats"]]
@@ -122,7 +123,7 @@ def make(sp, idx):
                vo=[dict(file=str(D / "audio" / f"{i:02d}.wav"), t=vo_at[i]) for i in range(len(lines))],
                subs=[[0.35, round(Hk - 0.1, 2)]] + [[round(S[i] + 0.1, 2), round(S[i] + Dd[i] - 0.1, 2)] for i in range(4)] + [[vo_at[6] - 0.1, END0]],
                endframes=str(V / "frames" / f"end-{sid}" / "00000.png"), music=str(D / "audio" / "music.wav"), root=str(D),
-               theme=sp.get("theme", ""), bg=str(H / "themes" / f"{sp['theme']}-bg.png") if sp.get("theme") else "")
+               hook_src=sp.get("hook_src"), theme=sp.get("theme", ""), bg=str(H / "themes" / f"{sp['theme']}-bg.png") if sp.get("theme") else "")
     (D / "cfg.js").write_text("var CFG = " + json.dumps(cfg, indent=1) + ";\n")
     # ── 글판
     hook = f'<div class="p hook" id="hook"><div class="k">[ LAYERCUE ]</div><div class="a">{sp["hook"][0]}</div><div class="b">{sp["hook"][1]}</div></div>'

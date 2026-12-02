@@ -15,7 +15,7 @@ def one(d):
     cfg = json.loads((d / "cfg.js").read_text()[len("var CFG = "):].rstrip().rstrip(";"))
     # 표지는 shorts/make_covers.py 가 만든다(가운데에 훅 두 줄 — 목록에서는 세로 영상의 가운데만 보인다)
     T = [(sp["vo_at"][i], sp["vo_at"][i] + dur(d / "audio" / f"{i:02d}.wav")) for i in range(7)]
-    for lang, L in (("en", sp["lines"]), ("ko", i18n.KO[sp["ep"]]), ("ja", i18n.JA[sp["ep"]])):
+    for lang, L in (("en", sp["lines"]), ("ko", i18n.KO[sp.get("i18n", sp["ep"])]), ("ja", i18n.JA[sp.get("i18n", sp["ep"])])):
         (out / "subtitles" / f"{sid}-{lang}.srt").write_text("\n".join(f"{i+1}\n{ts(a)} --> {ts(b + .2)}\n{t}\n" for i, ((a, b), t) in enumerate(zip(T, L))))
     meta = json.load(open(H.parent / f"ep{sp['ep']}" / "out" / "meta.json")) if (H.parent / f"ep{sp['ep']}" / "out" / "meta.json").exists() else {}
     eptitle = meta.get("title", "").split(" | ")[0] or f"Episode {ep}"
@@ -59,10 +59,10 @@ Narration and music made with AI on a Mac.
 ========================================
 
 TITLE
-{i18n.KO[sp['ep']][5]} #Shorts
+{i18n.KO[sp.get('i18n', sp['ep'])][5]} #Shorts
 
 DESCRIPTION
-{' '.join(i18n.KO[sp['ep']][:5])}
+{' '.join(i18n.KO[sp.get('i18n', sp['ep'])][:5])}
 
 베타 기간 무료, Mac과 Windows: https://layercue.com
 전체 강좌 — LayerCue 처음부터, {ep}편({ko_t}): {eplink}
@@ -72,10 +72,10 @@ DESCRIPTION
 ========================================
 
 TITLE
-{i18n.JA[sp['ep']][5]} #Shorts
+{i18n.JA[sp.get('i18n', sp['ep'])][5]} #Shorts
 
 DESCRIPTION
-{''.join(i18n.JA[sp['ep']][:5])}
+{''.join(i18n.JA[sp.get('i18n', sp['ep'])][:5])}
 
 ベータ期間は無料、Mac と Windows: https://layercue.com
 フル講座 — ゼロから LayerCue 第{ep}回({ja_t}): {eplink}

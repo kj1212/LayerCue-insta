@@ -1,0 +1,27 @@
+1
+00:00:00,350 --> 00:00:04,259
+LayerCue zero point nine point fifteen makes cropping faster.
+
+2
+00:00:04,660 --> 00:00:09,082
+The crop window is now a window of its own, so it stays open while you work.
+
+3
+00:00:09,880 --> 00:00:14,673
+Set the background blur, and soften the edge to blend a tall photo into the screen.
+
+4
+00:00:15,470 --> 00:00:19,974
+Or double-click any picture on the canvas, then scroll and drag to frame it.
+
+5
+00:00:20,780 --> 00:00:25,199
+The zoom bar snaps to one hundred percent, and a little map shows where you are.
+
+6
+00:00:26,050 --> 00:00:29,638
+Own window. Soft edges. Frame it. Snap & map.
+
+7
+00:00:29,740 --> 00:00:31,812
+The What's New video walks you through it.

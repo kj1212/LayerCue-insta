@@ -1,0 +1,57 @@
+YOUTUBE SHORT — upload the vertical video; YouTube makes it a Short (under 3 min, 9:16).
+
+TITLE
+Crop in seconds (0.9.15): Own window. Soft edges. Frame it. Snap & map. #Shorts
+
+DESCRIPTION
+LayerCue 0.9.15 makes cropping faster. The crop window is now a window of its own, so it stays open while you work. Set the background blur, and soften the edge to blend a tall photo into the screen. Or double-click any picture on the canvas, then scroll and drag to frame it. The zoom bar snaps to one hundred percent, and a little map shows where you are.
+
+Free while it's in beta, on Mac and Windows: https://layercue.com
+Full tutorial — LayerCue from Zero, Episode 20 (What's New in LayerCue 0.9.15: Framing, Crop and Fit, and Frame on the Canvas): https://www.youtube.com/playlist?list=PLbN0h6kQZtT8
+
+The narration and music were made with AI running on a Mac. The event in the demo is made up.
+
+#LayerCue #LiveProduction #EventProduction
+
+TAGS
+LayerCue, LayerCue tutorial, presentation software, live production, event production, projection software, Mac, Windows
+
+PLAYLIST
+LayerCue Shorts (optional)
+
+SUBTITLES
+subtitles/s22-crop-in-seconds-en.srt, -ko.srt, -ja.srt as 'With timing'.
+
+INSTAGRAM CAPTION
+LayerCue 0.9.15 makes cropping faster. Own window. Soft edges. Frame it. Snap & map.
+Free on Mac & Windows while it's in beta.
+🎬 Full episode → link in bio (LayerCue from Zero, Ep 20)
+
+Narration and music made with AI on a Mac.
+#LayerCue #LiveProduction #EventProduction
+
+========================================
+한국어 (KOREAN)
+========================================
+
+TITLE
+따로 뜨는 창. 경계 흐림. 틀 맞추기. 막대와 지도. #Shorts
+
+DESCRIPTION
+LayerCue 0.9.15는 크롭이 더 빨라졌어요. 크롭 창이 따로 뜨는 창이 되어, 열어 둔 채로 작업해요. 배경 흐림을 정하고 경계를 흐려, 세로 사진을 화면에 자연스럽게 녹여요. 아니면 캔버스에서 그림을 두 번 클릭하고, 스크롤과 끌기로 틀을 맞춰요. 확대 막대는 100%에서 딱 멈추고, 작은 지도가 위치를 알려 줘요.
+
+베타 기간 무료, Mac과 Windows: https://layercue.com
+전체 강좌 — LayerCue 처음부터, 20편(LayerCue 0.9.15 새 기능: 프레이밍, 크롭 창, 캔버스에서 틀 맞추기): https://www.youtube.com/playlist?list=PLbN0h6kQZtT8
+
+========================================
+日本語 (JAPANESE)
+========================================
+
+TITLE
+別ウィンドウ。境界のぼかし。枠合わせ。バーとマップ。 #Shorts
+
+DESCRIPTION
+LayerCue 0.9.15 でクロップがもっと速く。クロップ画面が別ウィンドウになり、開いたまま作業できます。背景のぼかしを決め、境界をぼかして、縦長の写真を画面になじませます。またはキャンバスで画像をダブルクリックし、スクロールとドラッグで枠合わせ。拡大バーは 100% でぴたりと止まり、小さなマップが位置を示します。
+
+ベータ期間は無料、Mac と Windows: https://layercue.com
+フル講座 — ゼロから LayerCue 第20回(LayerCue 0.9.15 の新機能:フレーミング・クロップ画面・キャンバスで枠合わせ): https://www.youtube.com/playlist?list=PLbN0h6kQZtT8

@@ -67,38 +67,42 @@ The camera glides to the old town square, and its name appears once it lands.
 Next, the lighthouse. A long jump pulls back first, then moves in.
 
 18
-00:02:13,660 --> 00:02:19,430
-You're not stuck going in order. Click the first slide, and the camera pulls back to the whole city.
+00:02:08,310 --> 00:02:14,660
+Then keep going: the park, the museum, back to the square, the whole city. Every click is a camera move.
 
 19
-00:02:21,100 --> 00:02:24,590
-Or skip ahead. Click any stop, and it flies straight there.
+00:02:20,080 --> 00:02:25,850
+You're not stuck going in order. Click the first slide, and the camera pulls back to the whole city.
 
 20
-00:02:26,660 --> 00:02:32,960
-A video can sit between stops. It plays once it's on, and a dotted line keeps the group together.
+00:02:27,520 --> 00:02:31,010
+Or skip ahead. Click any stop, and it flies straight there.
 
 21
-00:02:39,780 --> 00:02:43,680
-Every move has its own time and curve, in the background row.
+00:02:33,080 --> 00:02:39,380
+A video can sit between stops. It plays once it's on, and a dotted line keeps the group together.
 
 22
-00:02:44,750 --> 00:02:49,920
-Set the move time, then pick a curve: smooth, steady, quick start or slow start.
+00:02:46,200 --> 00:02:50,100
+Every move has its own time and curve, in the background row.
 
 23
-00:02:51,590 --> 00:02:55,310
-Turn on the link, and the linked slides in the group change together.
+00:02:51,170 --> 00:02:56,340
+Set the move time, then pick a curve: smooth, steady, quick start or slow start.
 
 24
-00:02:56,380 --> 00:03:01,510
-Want a spotlight? In Crop and fit, switch the frame to a circle, and set its size.
+00:02:58,010 --> 00:03:01,730
+Turn on the link, and the linked slides in the group change together.
 
 25
-00:03:05,330 --> 00:03:08,160
-That's LayerCue 0.9.15.
+00:03:02,800 --> 00:03:07,930
+Want a spotlight? In Crop and fit, switch the frame to a circle, and set its size.
 
 26
-00:03:08,830 --> 00:03:13,820
+00:03:11,750 --> 00:03:14,580
+That's LayerCue 0.9.15.
+
+27
+00:03:15,250 --> 00:03:20,240
 New here? Start with Episode 1. And when the next version ships, we'll be back.
 
