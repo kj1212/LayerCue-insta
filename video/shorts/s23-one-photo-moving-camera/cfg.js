@@ -50,7 +50,7 @@ var CFG = {
   },
   {
    "rec": "/Users/kj1212/projects/LayerCue-insta/video/ep20/rec/v2/s4.mp4",
-   "src": 17.51,
+   "src": 16.91,
    "t": 15.26,
    "d": 5.44,
    "audio": null,
@@ -71,7 +71,7 @@ var CFG = {
   },
   {
    "rec": "/Users/kj1212/projects/LayerCue-insta/video/ep20/rec/v2/s4.mp4",
-   "src": 23.91,
+   "src": 26.11,
    "t": 20.69,
    "d": 3.8,
    "audio": null,
@@ -150,7 +150,7 @@ var CFG = {
  "endframes": "/Users/kj1212/projects/LayerCue-insta/video/frames/end-s23-one-photo-moving-camera/00000.png",
  "music": "/Users/kj1212/projects/LayerCue-insta/video/shorts/s23-one-photo-moving-camera/audio/music.wav",
  "root": "/Users/kj1212/projects/LayerCue-insta/video/shorts/s23-one-photo-moving-camera",
- "hook_src": 26.9,
+ "hook_src": 31.71,
  "theme": "whatsnew",
  "bg": "/Users/kj1212/projects/LayerCue-insta/video/shorts/themes/whatsnew-bg.png"
 };

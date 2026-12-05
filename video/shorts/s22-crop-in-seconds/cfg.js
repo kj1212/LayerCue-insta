@@ -29,7 +29,7 @@ var CFG = {
   },
   {
    "rec": "/Users/kj1212/projects/LayerCue-insta/video/ep20/rec/v2/s1.mp4",
-   "src": 29.15,
+   "src": 30.05,
    "t": 9.73,
    "d": 5.59,
    "audio": null,
@@ -41,8 +41,8 @@ var CFG = {
    "ow": 788,
    "oh": 145,
    "lbl": [
-    "Background blur",
-    "edge softness"
+    "Edge softness",
+    ""
    ],
    "line": "The background blur has its own slider now, and it starts out stronger. Edge softness blends the photo into it.",
    "zend": null,
@@ -150,6 +150,7 @@ var CFG = {
  "endframes": "/Users/kj1212/projects/LayerCue-insta/video/frames/end-s22-crop-in-seconds/00000.png",
  "music": "/Users/kj1212/projects/LayerCue-insta/video/shorts/s22-crop-in-seconds/audio/music.wav",
  "root": "/Users/kj1212/projects/LayerCue-insta/video/shorts/s22-crop-in-seconds",
+ "hook_src": null,
  "theme": "whatsnew",
  "bg": "/Users/kj1212/projects/LayerCue-insta/video/shorts/themes/whatsnew-bg.png"
 };

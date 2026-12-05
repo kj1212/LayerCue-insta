@@ -20,9 +20,9 @@ Chapters
 0:45 Frame on the canvas
 1:10 Build a tour
 1:49 Send it out
-2:17 Go anywhere
-2:43 Time, curve and circle
-3:11 That's 0.9.15
+2:18 Go anywhere
+2:44 Time, curve and circle
+3:12 That's 0.9.15
 
 TAGS
 LayerCue, LayerCue 0.9.15, what's new, framing, pan and zoom, crop, presentation software, live event, event production, Mac, Windows
@@ -59,9 +59,9 @@ LayerCue 0.9.15가 나왔어요. 먼저 모든 그림·영상 슬라이드에 �
 0:45 캔버스에서 틀 맞추기
 1:10 투어 만들기
 1:49 송출
-2:17 마음대로 움직이기
-2:43 시간·곡선·원
-3:11 0.9.15 정리
+2:18 마음대로 움직이기
+2:44 시간·곡선·원
+3:12 0.9.15 정리
 
 ========================================
 日本語 (JAPANESE)
@@ -89,6 +89,6 @@ LayerCue 0.9.15 が出ました。まずはすべての画像・動画スライ�
 0:45 キャンバスで枠合わせ
 1:10 ツアーを作る
 1:49 送出
-2:17 自由に動く
-2:43 時間・カーブ・円
-3:11 0.9.15 まとめ
+2:18 自由に動く
+2:44 時間・カーブ・円
+3:12 0.9.15 まとめ

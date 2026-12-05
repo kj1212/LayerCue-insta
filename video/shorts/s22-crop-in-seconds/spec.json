@@ -22,19 +22,19 @@
    "vo": "The crop window is now a window of its own, so it stays open while you work."
   },
   {
-   "b": 2,
+   "b": 3,
    "w": "Soft edges",
    "s": "blur the <b>rest</b>",
    "vo": "Set the background blur, and soften the edge to blend a tall photo into the screen."
   },
   {
-   "b": 4,
+   "b": 5,
    "w": "Frame it",
    "s": "right on the <b>canvas</b>",
    "vo": "Or double-click any picture on the canvas, then scroll and drag to frame it."
   },
   {
-   "b": 5,
+   "b": 6,
    "w": "Snap & map",
    "s": "always <b>know</b> where",
    "vo": "The zoom bar snaps to one hundred percent, and a little map shows where you are."

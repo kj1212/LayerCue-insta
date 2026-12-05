@@ -41,6 +41,16 @@
     {
      "mouse": [
       "click",
+      108,
+      2119
+     ]
+    },
+    {
+     "sleep": 0.8
+    },
+    {
+     "mouse": [
+      "click",
       288,
       2119
      ]
@@ -111,26 +121,26 @@
     },
     {
      "line": 4,
-     "at": 0.4,
+     "at": 0.1,
+     "hl": "result",
+     "lbl": [
+      "Background blur",
+      "see Result"
+     ],
+     "lblSide": "left",
+     "dur": 2.8,
+     "exact": true
+    },
+    {
+     "line": 4,
+     "at": 0.5,
      "mouse": [
       "drag",
       3173,
       1620,
-      3372,
+      3384,
       1620
      ]
-    },
-    {
-     "line": 4,
-     "at": 2.2,
-     "hl": "blur",
-     "lbl": [
-      "Background blur",
-      "edge softness"
-     ],
-     "lblSide": "left",
-     "dur": 3.4,
-     "exact": true
     },
     {
      "line": 4,
@@ -142,6 +152,18 @@
       3168,
       1687
      ]
+    },
+    {
+     "line": 4,
+     "at": 3.1,
+     "hl": "blur",
+     "lbl": [
+      "Edge softness",
+      ""
+     ],
+     "lblSide": "left",
+     "dur": 2.6,
+     "exact": true
     },
     {
      "line": 5,
@@ -536,7 +558,7 @@
     }
    },
    "stage": true,
-   "tail": 8.0,
+   "tail": 9.5,
    "setup": [
     {
      "mcp": [
@@ -553,14 +575,16 @@
        "n": 1,
        "cx": 0.238,
        "cy": 0.54,
-       "zoom": 2.2
+       "zoom": 2.2,
+       "moveSec": 0.7
       },
       {
        "op": "zoomAdd",
        "n": 2,
        "cx": 0.84,
        "cy": 0.64,
-       "zoom": 3.0
+       "zoom": 3.0,
+       "moveSec": 0.7
       },
       {
        "op": "zoomAdd",
@@ -569,19 +593,34 @@
        "cy": 0.24,
        "zoom": 2.4,
        "shape": "circle",
-       "circleSize": 90
+       "circleSize": 90,
+       "moveSec": 0.7
       },
       {
        "op": "zoomAdd",
        "n": 4,
        "cx": 0.618,
        "cy": 0.55,
-       "zoom": 2.6
+       "zoom": 2.6,
+       "moveSec": 0.7
       }
      ]
     },
     {
      "sh": "python3 names.py"
+    },
+    {
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "setFrame",
+       "slides": 1,
+       "moveSec": 0.7
+      }
+     ]
     },
     {
      "mcp": [
@@ -654,7 +693,7 @@
     },
     {
      "line": 4,
-     "at": 1.0,
+     "at": 0.3,
      "mcp": [
       {
        "op": "usePt",
@@ -668,7 +707,7 @@
     },
     {
      "line": 4,
-     "at": 2.1,
+     "at": 2.5,
      "mcp": [
       {
        "op": "usePt",
@@ -682,7 +721,7 @@
     },
     {
      "line": 4,
-     "at": 3.2,
+     "at": 4.7,
      "mcp": [
       {
        "op": "usePt",
@@ -696,7 +735,7 @@
     },
     {
      "line": 4,
-     "at": 4.3,
+     "at": 6.9,
      "mcp": [
       {
        "op": "usePt",
@@ -710,21 +749,7 @@
     },
     {
      "line": 4,
-     "at": 5.4,
-     "mcp": [
-      {
-       "op": "usePt",
-       "name": "Port Alva tour"
-      },
-      {
-       "op": "present",
-       "n": 3
-      }
-     ]
-    },
-    {
-     "line": 4,
-     "at": 0.8,
+     "at": 0.2,
      "beat": [
       240,
       105,
@@ -739,7 +764,21 @@
     },
     {
      "line": 4,
-     "at": 7.4,
+     "at": 9.6,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "present",
+       "n": 3
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 11.8,
      "mcp": [
       {
        "op": "usePt",
@@ -753,7 +792,21 @@
     },
     {
      "line": 4,
-     "at": 8.4,
+     "at": 14.0,
+     "mcp": [
+      {
+       "op": "usePt",
+       "name": "Port Alva tour"
+      },
+      {
+       "op": "present",
+       "n": 6
+      }
+     ]
+    },
+    {
+     "line": 4,
+     "at": 16.2,
      "mcp": [
       {
        "op": "usePt",
@@ -768,62 +821,6 @@
     {
      "line": 4,
      "at": 9.4,
-     "mcp": [
-      {
-       "op": "usePt",
-       "name": "Port Alva tour"
-      },
-      {
-       "op": "present",
-       "n": 6
-      }
-     ]
-    },
-    {
-     "line": 4,
-     "at": 10.4,
-     "mcp": [
-      {
-       "op": "usePt",
-       "name": "Port Alva tour"
-      },
-      {
-       "op": "present",
-       "n": 1
-      }
-     ]
-    },
-    {
-     "line": 4,
-     "at": 11.4,
-     "mcp": [
-      {
-       "op": "usePt",
-       "name": "Port Alva tour"
-      },
-      {
-       "op": "present",
-       "n": 3
-      }
-     ]
-    },
-    {
-     "line": 4,
-     "at": 12.4,
-     "mcp": [
-      {
-       "op": "usePt",
-       "name": "Port Alva tour"
-      },
-      {
-       "op": "present",
-       "n": 4
-      }
-     ]
-    },
-    {
-     "line": 4,
-     "at": 7.2,
      "beat": [
       240,
       105,
@@ -888,7 +885,7 @@
    "events": [
     {
      "line": 1,
-     "at": 2.0,
+     "at": 1.8,
      "mouse": [
       "click",
       648,
@@ -897,10 +894,19 @@
     },
     {
      "line": 2,
-     "at": 1.2,
+     "at": 0.6,
      "mouse": [
       "click",
       2748,
+      994
+     ]
+    },
+    {
+     "line": 2,
+     "at": 2.9,
+     "mouse": [
+      "click",
+      1908,
       994
      ]
     },

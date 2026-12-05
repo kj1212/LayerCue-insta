@@ -10,7 +10,7 @@ import json, pathlib
 H = pathlib.Path(__file__).resolve().parent.parent
 k = lambda x0, y0, x1, y1: [round(x0 * 2.4), round(y0 * 2.4 - 60), round((x1 - x0) * 2.4), round((y1 - y0) * 2.4)]
 R = {
- "cropwin": k(1002, 26, 1600, 736), "ratio": k(1222, 126, 1318, 148), "blur": k(1140, 662, 1460, 714),
+ "cropwin": k(1002, 26, 1600, 736), "result": k(1036, 540, 1460, 714), "ratio": k(1222, 126, 1318, 148), "blur": k(1140, 662, 1460, 714),
  "hint": k(700, 191, 1067, 213), "zoombar": k(1418, 645, 1582, 800),
  "fmenu": k(274, 552, 434, 577), "dots": k(262, 447, 456, 467), "list2": k(8, 180, 152, 262), "list345": k(8, 268, 152, 528),
  "dotline": k(780, 445, 1160, 468),
@@ -28,16 +28,18 @@ STAGE = [240, 105, 3360, 1890]
 S = {
  # ── PART 1 ── 「Old town」(세로 골목 사진 한 장, 처음엔 맞추기)
  "s1": {"card": CARD(0.8, 4.4), "setup": [{"mcp": [{"op": "clear", "layer": "all"}, {"op": "output", "on": False}, {"op": "usePt", "name": "Old town"}, {"op": "select", "n": 1}]},
-                                          {"sleep": 0.6}, {"mouse": EDIT}, {"sleep": 1.2}, AWAY],
+                                          {"sleep": 0.6}, {"mouse": SHOW}, {"sleep": 0.8}, {"mouse": EDIT}, {"sleep": 1.2}, AWAY],     # 5판: 편집기가 다른 장을 연 채면 Edit 만으로는 안 바뀐다 — 보기로 한 번 나갔다 온다
   "events": [
    {"line": 2, "at": 2.6, "mouse": C(418, 846)},
    hl(2, 4.4, "cropwin", "Crop and fit", "its own window", 3.0, "left"),
    {"line": 3, "at": 0.6, "mouse": C(1418, 624)},
    {"line": 3, "at": 2.7, "mouse": C(1300, 137)},
    hl(3, 1.7, "ratio", "Free · 16:9 · 4:3", "", 1.7, "left", nosync=True),     # 4:3 을 누르면 비율 막대가 틀을 따라 내려간다 — 누르기 전에만
-   {"line": 4, "at": 0.4, "mouse": ["drag", *P(1322, 675), *P(1405, 675)]},
-   hl(4, 2.2, "blur", "Background blur", "edge softness", 3.4, "left"),
+   # 5판: 흐림 슬라이더 동안은 Result 미리보기를 가리킨다 — 편집기 캔버스는 Edge softness 를 만져야 다시 그려진다(앱 버그 kj1212/LayerCue#12)
+   hl(4, 0.1, "result", "Background blur", "see Result", 2.8, "left"),
+   {"line": 4, "at": 0.5, "mouse": ["drag", *P(1322, 675), *P(1410, 675)]},
    {"line": 4, "at": 3.0, "mouse": ["drag", *P(1225, 703), *P(1320, 703)]},
+   hl(4, 3.1, "blur", "Edge softness", "", 2.6, "left"),
    {"line": 5, "at": 0.1, "mouse": C(1554, 85)},
    {"line": 5, "at": 0.8, **AWAY},
   ]},
@@ -77,33 +79,36 @@ S = {
    hl(5, 4.2, "list345", "Added by your AI app", "", 2.6, "right"),
   ]},
  # 관객 화면만 — 지명 글상자 넣기 · 영상 장 옮기기(names.py)는 녹화 전에
- "s4": {"card": CARD(2.4, 0.0), "stage": True, "tail": 8.0,
+ "s4": {"card": CARD(2.4, 0.0), "stage": True, "tail": 9.5,
   # 4판: 다시 녹화할 때 멈춤을 만든다(s3 뒤 상태 — 광장 · 등대 · 공원(원) · 박물관 + 지명 · 영상은 5번)
   "setup": [{"mcp": [{"op": "clear", "layer": "all"}, {"op": "usePt", "name": "Port Alva tour"},
-                     {"op": "zoomAdd", "n": 1, "cx": 0.238, "cy": 0.54, "zoom": 2.2},
-                     {"op": "zoomAdd", "n": 2, "cx": 0.84, "cy": 0.64, "zoom": 3.0},
-                     {"op": "zoomAdd", "n": 3, "cx": 0.501, "cy": 0.24, "zoom": 2.4, "shape": "circle", "circleSize": 90},
-                     {"op": "zoomAdd", "n": 4, "cx": 0.618, "cy": 0.55, "zoom": 2.6}]},
-            {"sh": "python3 names.py"}, {"mcp": [{"op": "usePt", "name": "Port Alva tour"}, {"op": "output", "on": True}, {"op": "present", "n": 1}]}, {"sleep": 2.5}],
+                     {"op": "zoomAdd", "n": 1, "cx": 0.238, "cy": 0.54, "zoom": 2.2, "moveSec": 0.7},     # 5판: 이동 0.7 s(「느리다」)
+                     {"op": "zoomAdd", "n": 2, "cx": 0.84, "cy": 0.64, "zoom": 3.0, "moveSec": 0.7},
+                     {"op": "zoomAdd", "n": 3, "cx": 0.501, "cy": 0.24, "zoom": 2.4, "shape": "circle", "circleSize": 90, "moveSec": 0.7},
+                     {"op": "zoomAdd", "n": 4, "cx": 0.618, "cy": 0.55, "zoom": 2.6, "moveSec": 0.7}]},
+            {"sh": "python3 names.py"}, {"mcp": [{"op": "usePt", "name": "Port Alva tour"}, {"op": "setFrame", "slides": 1, "moveSec": 0.7}]},
+            {"mcp": [{"op": "usePt", "name": "Port Alva tour"}, {"op": "output", "on": True}, {"op": "present", "n": 1}]}, {"sleep": 2.5}],
   "events": [
    {"line": 1, "at": 1.5, "mcp": [{"op": "next"}]},
    beat(2, 0.0, STAGE, "Glide"),
    {"line": 3, "at": 0.0, "mcp": [{"op": "next"}]},
    beat(3, 0.4, STAGE, "Pull back, move in"),
-   # 사용자 2026-12-01 「역동적으로 팍팍 여기저기」 — 1 초 간격으로 계속 옮겨 다닌다(이동 한 번 ≈ 0.8 s)
+   # 사용자 12-01 「역동적으로 팍팍 여기저기」 · 12-05 「글씨가 나오기도 전에 바꾼다 · 끝이 급하다」 —
+   # 공원 → 박물관 → 광장 → 도시 전체를 2.2 s 간격(이동 0.7 s · 이름이 뜬 뒤 ≈ 1 s 보임), 도시 전체에서 ≈ 1.6 s 머문 뒤 장이 바뀐다(줄 쉼 3.0)
    *[{"line": 4, "at": t, "mcp": [{"op": "usePt", "name": "Port Alva tour"}, {"op": "present", "n": n}]} for t, n in
-     ((1.0, 4), (2.1, 6), (3.2, 2), (4.3, 1), (5.4, 3))],
-   beat(4, 0.8, STAGE, "Keep going"),
-   # 꼬리(본편 밖, 숏츠용): 더 빠르게 이곳저곳
+     ((0.3, 4), (2.5, 6), (4.7, 2), (6.9, 1))],
+   beat(4, 0.2, STAGE, "Keep going"),
+   # 꼬리(본편 밖, 숏츠용): 같은 간격으로 이곳저곳
    *[{"line": 4, "at": t, "mcp": [{"op": "usePt", "name": "Port Alva tour"}, {"op": "present", "n": n}]} for t, n in
-     ((7.4, 4), (8.4, 2), (9.4, 6), (10.4, 1), (11.4, 3), (12.4, 4))],
-   beat(4, 7.2, STAGE, "Anywhere"),
+     ((9.6, 3), (11.8, 4), (14.0, 6), (16.2, 2))],
+   beat(4, 9.4, STAGE, "Anywhere"),
   ]},
  "s5": {"card": CARD(2.4, 0.0), "stage2": True, "setup": [{"mcp": [{"op": "usePt", "name": "Port Alva tour"}, {"op": "output", "on": True}, {"op": "present", "n": 3}]}, {"sleep": 1.5},
                                            {"mouse": SHOW}, {"sleep": 1.2}, AWAY],
   "events": [
-   {"line": 1, "at": 2.0, "mouse": C(270, 414)},
-   {"line": 2, "at": 1.2, "mouse": C(1145, 414)},
+   {"line": 1, "at": 1.8, "mouse": C(270, 414)},
+   {"line": 2, "at": 0.6, "mouse": C(1145, 414)},     # 5판: 건너뛰기 둘(박물관 · 공원)
+   {"line": 2, "at": 2.9, "mouse": C(795, 414)},
    {"line": 3, "at": 2.0, "mouse": C(970, 414)},
    {"line": 3, "at": 2.6, **AWAY},
   ]},
