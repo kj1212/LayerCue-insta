@@ -121,30 +121,31 @@
     },
     {
      "line": 4,
-     "at": 0.1,
-     "hl": "result",
+     "at": 0.2,
+     "hl": "blur",
      "lbl": [
       "Background blur",
-      "see Result"
+      ""
      ],
      "lblSide": "left",
-     "dur": 2.8,
+     "dur": 2.6,
      "exact": true
     },
     {
      "line": 4,
-     "at": 0.5,
+     "at": 0.4,
      "mouse": [
       "drag",
-      3173,
+      3120,
       1620,
       3384,
-      1620
+      1620,
+      2.0
      ]
     },
     {
      "line": 4,
-     "at": 3.0,
+     "at": 3.2,
      "mouse": [
       "drag",
       2940,
@@ -155,14 +156,14 @@
     },
     {
      "line": 4,
-     "at": 3.1,
+     "at": 3.3,
      "hl": "blur",
      "lbl": [
       "Edge softness",
       ""
      ],
      "lblSide": "left",
-     "dur": 2.6,
+     "dur": 2.4,
      "exact": true
     },
     {

@@ -1,7 +1,7 @@
 #!/bin/zsh
 # 2판 창 녹화 — ep20/take2/sN.json 차례로(기본 s1–s8). ffmpeg 30 fps 고정 → ep20/rec/v2/sN.mp4
 cd "${0:a:h}/.." || exit 1
-export LC_SANDBOX=sandbox-ep20 REC_SUB=v2 REC_AUDIO=1 REC_SCREEN="Rec 4K" LC_BUILD=$HOME/projects/LayerCue-film-0915/build      # 20편: 0.9.14 빌드 · BetterDisplay 가상 화면 「Rec 4K」 에서
+export LC_SANDBOX=sandbox-ep20 REC_SUB=v2 REC_AUDIO=1 REC_SCREEN="Rec 4K" LC_BUILD=${LC_BUILD:-$HOME/projects/LayerCue-film-0915/build}      # 20편: 0.9.14 빌드 · BetterDisplay 가상 화면 「Rec 4K」 에서
 # 창은 ./sb.sh place 로 LG 에 꽉 채운다
 # 7편부터 다시 LG(1920×1080 HiDPI, 4K 그대로)에서 찍는다 — 맥북은 3360 px 를 3840 으로 늘려 덜 선명했다. 3편만 맥북+LG 두 화면이었다
 export REC_SCK="Rec 4K"     # 20편: ScreenCaptureKit(tools/screenrec) 로 화면 이름째 찍는다      # 20편: Rec 4K. 관객 화면(Stage Monitor)은 screencapture -D 3 정지 사진으로(avfoundation 두 화면 동시 녹화는 멈춘다) — inset.py

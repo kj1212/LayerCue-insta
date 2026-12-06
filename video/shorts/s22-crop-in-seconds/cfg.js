@@ -29,7 +29,7 @@ var CFG = {
   },
   {
    "rec": "/Users/kj1212/projects/LayerCue-insta/video/ep20/rec/v2/s1.mp4",
-   "src": 30.05,
+   "src": 30.25,
    "t": 9.73,
    "d": 5.59,
    "audio": null,

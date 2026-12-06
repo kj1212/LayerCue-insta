@@ -35,11 +35,11 @@ S = {
    {"line": 3, "at": 0.6, "mouse": C(1418, 624)},
    {"line": 3, "at": 2.7, "mouse": C(1300, 137)},
    hl(3, 1.7, "ratio", "Free · 16:9 · 4:3", "", 1.7, "left", nosync=True),     # 4:3 을 누르면 비율 막대가 틀을 따라 내려간다 — 누르기 전에만
-   # 5판: 흐림 슬라이더 동안은 Result 미리보기를 가리킨다 — 편집기 캔버스는 Edge softness 를 만져야 다시 그려진다(앱 버그 kj1212/LayerCue#12)
-   hl(4, 0.1, "result", "Background blur", "see Result", 2.8, "left"),
-   {"line": 4, "at": 0.5, "mouse": ["drag", *P(1322, 675), *P(1410, 675)]},
-   {"line": 4, "at": 3.0, "mouse": ["drag", *P(1225, 703), *P(1320, 703)]},
-   hl(4, 3.1, "blur", "Edge softness", "", 2.6, "left"),
+   # 6판: #12 고친 빌드(LayerCue-film-0915-fix12)로 — 흐림 슬라이더를 끄는 대로 캔버스가 흐려진다. 천천히(2 s) 끌어 바뀌는 게 보이게
+   hl(4, 0.2, "blur", "Background blur", "", 2.6, "left"),
+   {"line": 4, "at": 0.4, "mouse": ["drag", *P(1300, 675), *P(1410, 675), 2.0]},
+   {"line": 4, "at": 3.2, "mouse": ["drag", *P(1225, 703), *P(1320, 703)]},
+   hl(4, 3.3, "blur", "Edge softness", "", 2.4, "left"),
    {"line": 5, "at": 0.1, "mouse": C(1554, 85)},
    {"line": 5, "at": 0.8, **AWAY},
   ]},
