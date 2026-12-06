@@ -1,0 +1,10 @@
+Pressed KEY 1, and nothing happened? It's not broken. It's armed for the next take.
+
+In CastPad, the remote control app for Blackmagic ATEM switchers on your phone or tablet, KEY 1 arms the key: the name strap shows on Preview, not on Program. Take it with AUTO, and the camera and the strap arrive together. Need it on air right now? Press ON AIR. Red means on air, yellow means armed.
+
+Try it in your browser, no install: castpad.app/demo
+📥 App Store & Google Play — link in bio
+🎬 Full episode on YouTube
+
+Recorded in CastPad's demo mode — no switcher used. Narration made with AI.
+#ATEM #BlackmagicDesign #livestreaming #videoswitcher #CastPad

@@ -1,0 +1,31 @@
+1
+00:00:00,700 --> 00:00:03,233
+Pressed KEY 1, and nothing happened?
+
+2
+00:00:04,033 --> 00:00:07,150
+It's not broken. It's armed for the next take.
+
+3
+00:00:07,600 --> 00:00:11,217
+Look: the name strap is on Preview, not on Program.
+
+4
+00:00:11,867 --> 00:00:15,900
+Take it with AUTO, and the camera and the strap arrive together.
+
+5
+00:00:16,550 --> 00:00:19,217
+Need it on air right now? Press ON AIR.
+
+6
+00:00:19,467 --> 00:00:22,383
+Red means on air. Yellow means armed.
+
+7
+00:00:23,033 --> 00:00:25,417
+One look, and you know what's on air.
+
+8
+00:00:26,517 --> 00:00:30,483
+Try it in your browser, at castpad.app/demo.
