@@ -1125,14 +1125,14 @@
     },
     {
      "line": 4,
-     "at": 3.1,
+     "at": 4.15,
      "hl": "shape",
      "lbl": [
       "Circle",
       ""
      ],
      "lblSide": "below",
-     "dur": 1.6,
+     "dur": 1.3,
      "exact": true
     },
     {
@@ -1146,14 +1146,14 @@
     },
     {
      "line": 4,
-     "at": 4.4,
+     "at": 4.7,
      "hl": "csize",
      "lbl": [
       "Circle size",
       ""
      ],
      "lblSide": "below",
-     "dur": 2.2,
+     "dur": 2.0,
      "exact": true
     },
     {

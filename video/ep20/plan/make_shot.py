@@ -130,9 +130,10 @@ S = {
    hl(3, 0.7, "link", "Link", "", 2.6, "above"),
    {"line": 4, "at": 1.3, "mouse": C(418, 846)},
    {"line": 4, "at": 2.6, "mouse": C(1426, 484)},
-   hl(4, 3.1, "shape", "Circle", "", 1.6, "below"),
+   # 6판: 클릭이 녹화에서 ~1 s 늦게 먹어 원으로 바뀌는 건 ~4.0 — 강조를 그 뒤로(전엔 사각 버튼 위에 먼저 떴다)
+   hl(4, 4.15, "shape", "Circle", "", 1.3, "below"),
    {"line": 4, "at": 4.0, "mouse": ["dbl", *P(1435, 465)]},     # 원으로 바꾸면 모양 줄이 y 465 로 올라간다
-   hl(4, 4.4, "csize", "Circle size", "", 2.2, "below"),
+   hl(4, 4.7, "csize", "Circle size", "", 2.0, "below"),
    {"line": 4, "at": 4.9, "key": [0, True]},
    {"line": 4, "at": 5.1, "type": "70", "gap": 0.12},
    {"line": 4, "at": 5.6, "key": [36]},
