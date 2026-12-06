@@ -91,7 +91,9 @@ var ob = rectLayer(comp, "zone", 100, 100, HOT, 5, B0, RT + 0.2);
 var op = T(ob[0]).property("ADBE Position"), os = ob[1].property("ADBE Vector Rect Size");
 // 테는 박자 경계에서 컷(창 장면이 바뀌는 순간과 같이) — 미리 미끄러지면 앞 장면 위에서 엇나가 보였다(사용자, short16)
 for (var m = 0; m < 4; m++) { var zz = C.beats[m]; op.setValueAtTime(zz.t, mm(zz.ox, zz.oy)); os.setValueAtTime(zz.t, [zz.ow * K, zz.oh * K]); }
-holdAll(op); holdAll(os); fadeIn(ob[0], B0 + 0.1, .3);
+holdAll(op); holdAll(os);
+if (C.beats[0].zbeg) { var o0 = T(ob[0]).property("ADBE Opacity"); o0.setValueAtTime(B0, 0); o0.setValueAtTime(C.beats[0].zbeg, 0); o0.setValueAtTime(C.beats[0].zbeg + 0.08, 100); }   // 20편: 첫 박자도 appear — 창이 열릴 때 테를 단다(사용자, short22)
+else fadeIn(ob[0], B0 + 0.1, .3);
 if (C.beats[3].zend && C.beats[3].zend < RT + 0.2) ob[0].outPoint = C.beats[3].zend;     // 15편: 메뉴가 닫히면 테도 뗀다(사용자, short17)
 var oo = T(ob[0]).property("ADBE Opacity");      // appear/until: 가리킨 것이 화면에 있는 동안만 테를 단다(15편 메뉴 · 슬라이드)
 for (var zq = 1; zq < 4; zq++) { var zb2 = C.beats[zq], ph = C.beats[zq - 1].zend && zq - 1 < 3;

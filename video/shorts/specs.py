@@ -117,7 +117,7 @@ dict(ep="20", i18n="20a", slug="crop-in-seconds", title="Crop in seconds (0.9.15
       hook_vo="LayerCue zero point nine point fifteen makes cropping faster.", tags="CROP.,BLUR.,FRAME.",
       hook_sub="LayerCue 0.9.15 makes cropping faster.", ep_vo="The What's New video walks you through it.",
       tag_html="WHAT'S NEW · <b>LAYERCUE 0.9.15</b>",
-      beats=[dict(b=0, w="Own window", s="stays <b>open</b>", vo="The crop window is now a window of its own, so it stays open while you work."),
+      beats=[dict(b=0, appear=15.75, w="Own window", s="stays <b>open</b>", vo="The crop window is now a window of its own, so it stays open while you work."),
              dict(b=3, w="Soft edges", s="blur the <b>rest</b>", vo="Set the background blur, and soften the edge to blend a tall photo into the screen."),
              dict(b=5, w="Frame it", s="right on the <b>canvas</b>", vo="Or double-click any picture on the canvas, then scroll and drag to frame it."),
              dict(b=6, w="Snap & map", s="always <b>know</b> where", vo="The zoom bar snaps to one hundred percent, and a little map shows where you are.")]),

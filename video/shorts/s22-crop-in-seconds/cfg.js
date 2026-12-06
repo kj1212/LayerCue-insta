@@ -25,7 +25,7 @@ var CFG = {
    ],
    "line": "Here's a tall photo of the old town. Open Crop and fit. It's now a window of its own, so it can stay open while you work.",
    "zend": null,
-   "zbeg": null
+   "zbeg": 5.37
   },
   {
    "rec": "/Users/kj1212/projects/LayerCue-insta/video/ep20/rec/v2/s1.mp4",
