@@ -17,6 +17,7 @@
  "beats": [
   {
    "b": 0,
+   "appear": 15.75,
    "w": "Own window",
    "s": "stays <b>open</b>",
    "vo": "The crop window is now a window of its own, so it stays open while you work."
