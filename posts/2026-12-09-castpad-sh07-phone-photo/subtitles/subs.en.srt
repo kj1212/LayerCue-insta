@@ -1,0 +1,31 @@
+1
+00:00:00,700 --> 00:00:03,167
+Snap a photo. Put it on air.
+
+2
+00:00:03,967 --> 00:00:07,150
+Straight from your phone, no computer needed.
+
+3
+00:00:07,600 --> 00:00:11,233
+Tap an empty slot, and pick the photo you just took.
+
+4
+00:00:11,783 --> 00:00:16,267
+CastPad fits it to the frame on your phone, and sends it to the switcher.
+
+5
+00:00:16,817 --> 00:00:19,117
+Drag it onto Media Player 1.
+
+6
+00:00:19,767 --> 00:00:24,283
+Pick MP1 in Preview, then AUTO. It fades onto the program.
+
+7
+00:00:24,933 --> 00:00:28,483
+From your camera roll to the big screen, in a few taps.
+
+8
+00:00:29,583 --> 00:00:33,550
+Try it in your browser, at castpad.app/demo.

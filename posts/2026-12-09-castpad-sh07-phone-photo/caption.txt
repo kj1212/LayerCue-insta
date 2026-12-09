@@ -1,0 +1,10 @@
+Snap a photo. Put it on air. Straight from your phone, no computer needed.
+
+In CastPad, the remote control app for Blackmagic ATEM switchers on your phone or tablet, tap an empty slot on the Media page and pick the photo you just took. CastPad fits it to the frame right on your phone and sends it to the switcher. Drag it onto Media Player 1, pick MP1 in Preview, then AUTO: it fades onto the program.
+
+Try it in your browser, no install: castpad.app/demo
+📥 App Store & Google Play — link in bio
+🎬 Full episode on YouTube
+
+Recorded in CastPad's demo mode — no switcher used. Photo and narration made with AI.
+#ATEM #BlackmagicDesign #livestreaming #videoswitcher #CastPad
