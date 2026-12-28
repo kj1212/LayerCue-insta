@@ -1,0 +1,35 @@
+1
+00:00:00,700 --> 00:00:03,133
+Cut, mix, or take it by hand.
+
+2
+00:00:03,933 --> 00:00:07,233
+Three ways to take a shot, right from your phone.
+
+3
+00:00:07,683 --> 00:00:09,833
+CUT is instant.
+
+4
+00:00:10,483 --> 00:00:14,850
+AUTO mixes over the time you set, and stays red while it runs.
+
+5
+00:00:15,500 --> 00:00:18,917
+Or drag the T-bar, and the take moves at your pace.
+
+6
+00:00:19,267 --> 00:00:23,200
+Stop halfway, and the program sits between two shots.
+
+7
+00:00:23,650 --> 00:00:26,233
+Push to the end, and the take is done.
+
+8
+00:00:26,883 --> 00:00:30,100
+Instant, timed, or by hand. Your call.
+
+9
+00:00:31,200 --> 00:00:35,167
+Try it in your browser, at castpad.app/demo.
