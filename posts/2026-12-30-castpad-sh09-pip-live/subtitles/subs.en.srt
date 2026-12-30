@@ -1,0 +1,27 @@
+1
+00:00:00,700 --> 00:00:03,350
+Picture in picture. Move it live.
+
+2
+00:00:04,150 --> 00:00:07,983
+Fly a second camera around your shot, right from your phone.
+
+3
+00:00:08,433 --> 00:00:12,083
+Tap a preset, and the speaker glides in, bottom right.
+
+4
+00:00:12,733 --> 00:00:16,583
+Tap another, and the box moves. No cut, no jump.
+
+5
+00:00:17,233 --> 00:00:19,950
+Done? An arrow flies it off the screen.
+
+6
+00:00:20,600 --> 00:00:23,250
+Three taps, and not a single cut.
+
+7
+00:00:24,350 --> 00:00:28,317
+Try it in your browser, at castpad.app/demo.
