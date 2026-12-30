@@ -23,10 +23,12 @@
   caption.txt 캡션(해시태그 포함)
   media 가 http 로 시작하면 그대로, 아니면 MEDIA_BASE_URL + 이 저장소 기준 경로로 씀.
   .jpg 1장 = 사진, 여러 장 = 캐러셀, .mp4 1개 = 릴스.
-발행이 끝나면 published.json 에 올린 곳마다 기록되고, 이미 올린 곳에는 다시 올리지 않는다.
+올라간 순간 published.json 에 곳마다 기록하고, 이미 올린 곳에는 다시 올리지 않는다.
+중간에 끊기면 같은 명령을 다시 실행한다. 최근 게시물에 같은 글이 있으면 올리지 않고 기록만 채운다.
 
 표준 라이브러리만 쓴다.
 """
+import http.client
 import json
 import sys
 import time
@@ -78,14 +80,7 @@ class Api:
             url += "?" + urllib.parse.urlencode(params)
         elif params:
             data = urllib.parse.urlencode(params).encode()
-        req = urllib.request.Request(url, data=data, method=method)
-        req.add_header("Authorization", f"Bearer {self.token}")
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return json.load(r)
-        except urllib.error.HTTPError as e:
-            body = e.read().decode(errors="replace")
-            sys.exit(f"API 오류 {e.code} ({method} {path}): {body}")
+        return self.send(urllib.request.Request(url, data=data, method=method), f"{method} {path}")
 
     def upload(self, path, params, file_field, file_path):
         """파일을 multipart 로 직접 보낸다. 페이스북 동영상 썸네일은 URL 을 받지 않는다."""
@@ -97,14 +92,27 @@ class Api:
                  f"filename=\"{Path(file_path).name}\"\r\nContent-Type: image/jpeg\r\n\r\n").encode()
         body += Path(file_path).read_bytes() + f"\r\n--{boundary}--\r\n".encode()
         req = urllib.request.Request(f"{self.base}/{path}", data=body, method="POST")
-        req.add_header("Authorization", f"Bearer {self.token}")
         req.add_header("Content-Type", f"multipart/form-data; boundary={boundary}")
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return json.load(r)
-        except urllib.error.HTTPError as e:
-            body = e.read().decode(errors="replace")
-            sys.exit(f"API 오류 {e.code} (POST {path}): {body}")
+        return self.send(req, f"POST {path}")
+
+    def send(self, req, what):
+        """보내고 답을 읽는다. 연결이 끊기면 기다렸다 다시 보내고, 끝내 안 되면 ConnectionError 를 낸다.
+        보낸 뒤 답만 못 받은 쓰기 요청은 이미 처리됐을 수 있으므로 다시 보내지 않는다."""
+        req.add_header("Authorization", f"Bearer {self.token}")
+        for wait in (2, 5, 10, 20, None):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    return json.load(r)
+            except urllib.error.HTTPError as e:
+                body = e.read().decode(errors="replace")
+                sys.exit(f"API 오류 {e.code} ({what}): {body}")
+            except (OSError, http.client.HTTPException) as e:
+                # URLError 는 연결하거나 보내는 도중에 끊긴 것이라 서버가 처리하지 않았다
+                safe = isinstance(e, urllib.error.URLError) or req.get_method() == "GET"
+                if wait is None or not safe:
+                    raise ConnectionError(f"{what}: {e}") from e
+                print(f"연결이 끊겨 {wait}초 뒤 다시 합니다 ({what})")
+                time.sleep(wait)
 
 
 def whoami(env):
@@ -221,14 +229,15 @@ def post(env, post_dir, dry_run):
     meta = json.loads((post_dir / "post.json").read_text(encoding="utf-8"))
     env = account_env(env, meta.get("account"))
     targets = ["instagram"] + (["facebook"] if env.get("FB_PAGE_ID") else [])
-    todo = [t for t in targets if t not in done]
+    # 주소(permalink)까지 적혀야 끝난 것이다. id 만 있으면 올라간 뒤에 끊긴 것이라 나머지만 채운다.
+    todo = [t for t in targets if not done.get(t, {}).get("permalink")]
     if not todo:
-        sys.exit("이미 발행한 게시물입니다: " + ", ".join(d["permalink"] for d in done.values()))
+        sys.exit("이미 발행한 게시물입니다: " + ", ".join(done[t]["permalink"] for t in targets))
     p = plan_post(env, post_dir)
     if dry_run:
         page = env.get("FB_PAGE_NAME") or "LayerCue"
         print(f"[dry-run] 계정: @{env.get('IG_USERNAME', 'layercue')} / 페이스북 {page} 페이지 ({env.get('FB_PAGE_ID')})")
-        print(f"[dry-run] 올릴 곳: {', '.join(todo)}")
+        print(f"[dry-run] 올릴 곳: {', '.join(t + '(이미 올라감, 나머지만)' if t in done else t for t in todo)}")
         print(f"[dry-run] 종류: {p['kind']}")
         for u in p["urls"]:
             print(f"[dry-run] 미디어: {u}")
@@ -238,11 +247,34 @@ def post(env, post_dir, dry_run):
         return
 
     # 한쪽이 실패해도 성공한 쪽은 기록해 두고, 다시 실행하면 남은 쪽만 올린다.
-    for target in todo:
-        record = (post_instagram if target == "instagram" else post_facebook)(env, p)
+    def save(target, record):
         done[target] = record
         done_path.write_text(json.dumps(done, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    for target in todo:
+        record = (post_instagram if target == "instagram" else post_facebook)(env, p, done.get(target, {}), save)
         print(f"{target} 에 발행했습니다: {record['permalink']}")
+
+
+def find_posted(api, path, field, caption):
+    """최근 게시물 중 글이 같은 것의 id. 올라갔는데 기록하기 전에 끊긴 것을 다시 올리지 않으려고 본다."""
+    words = caption.split()
+    posts = api.call("GET", path, {"fields": f"id,{field}", "limit": "25"}).get("data", [])
+    return next((x["id"] for x in posts if words and (x.get(field) or "").split() == words), None)
+
+
+def publish_once(api, path, params, find):
+    """게시물을 띄우는 요청. 답을 못 받으면 다시 보내지 않고, 올라갔는지 2분까지 찾아본다."""
+    try:
+        return api.call("POST", path, params)
+    except ConnectionError as e:
+        print(f"답을 받지 못해 올라갔는지 찾아봅니다 — {e}")
+    for _ in range(12):
+        time.sleep(10)
+        post_id = find()
+        if post_id:
+            return {"id": post_id}
+    sys.exit("올라간 게시물이 보이지 않습니다. 같은 명령을 다시 실행하면 한 번 더 찾아보고, 없으면 올립니다.")
 
 
 def page_api(env):
@@ -256,24 +288,29 @@ def set_fb_reel_cover(api, video_id, cover_file):
     for _ in range(5):
         try:
             return api.upload(f"{video_id}/thumbnails", {"is_preferred": "true"}, "source", cover_file)
-        except SystemExit as e:
+        except (SystemExit, ConnectionError) as e:
             last = e
             time.sleep(15)
     print(f"페이스북 릴스 표지를 바꾸지 못했습니다(게시물은 올라갔습니다): {last}")
 
 
-def post_facebook(env, p):
+def post_facebook(env, p, record, save):
     page_id = env["FB_PAGE_ID"]
     api = page_api(env)
-    if p["kind"] == "REELS":
-        res = api.call("POST", f"{page_id}/videos", {
-            "file_url": p["urls"][0], "description": p["caption"]})
-        post_id = res["id"]
-        # 페이지 동영상은 표지 URL 을 받지 않는다 — 올린 뒤 썸네일로 따로 보낸다
-        if p["cover_file"]:
-            set_fb_reel_cover(api, post_id, p["cover_file"])
+    reel = p["kind"] == "REELS"
+    where = (f"{page_id}/videos", "description") if reel else (f"{page_id}/posts", "message")
+
+    def find():
+        return find_posted(api, *where, p["caption"])
+
+    post_id = record.get("post_id") or find()
+    if post_id:
+        print("facebook 에는 이미 올라가 있어 나머지만 채웁니다.")
+    elif reel:
+        post_id = publish_once(api, f"{page_id}/videos", {
+            "file_url": p["urls"][0], "description": p["caption"]}, find)["id"]
     elif p["kind"] == "IMAGE":
-        res = api.call("POST", f"{page_id}/photos", {"url": p["urls"][0], "message": p["caption"]})
+        res = publish_once(api, f"{page_id}/photos", {"url": p["urls"][0], "message": p["caption"]}, find)
         post_id = res.get("post_id", res["id"])
     else:
         # 여러 장은 사진을 비공개로 올려 두고 피드 글 하나에 묶는다. 페이스북 피드는 영상 섞기를 안 받아 사진만 쓴다.
@@ -282,19 +319,23 @@ def post_facebook(env, p):
         for i, url in enumerate(photos):
             ph = api.call("POST", f"{page_id}/photos", {"url": url, "published": "false"})
             params[f"attached_media[{i}]"] = json.dumps({"media_fbid": ph["id"]})
-        post_id = api.call("POST", f"{page_id}/feed", params)["id"]
+        post_id = publish_once(api, f"{page_id}/feed", params, find)["id"]
+    record = {"post_id": post_id, "permalink": None, "timestamp": None, "kind": p["kind"]}
+    save("facebook", record)            # 올라간 순간 기록한다 — 아래에서 끊겨도 다시 올리지 않게
+    # 페이지 동영상은 표지 URL 을 받지 않는다 — 올린 뒤 썸네일로 따로 보낸다
+    if reel and p["cover_file"]:
+        set_fb_reel_cover(api, post_id, p["cover_file"])
     info = api.call("GET", post_id, {"fields": "permalink_url,created_time"})
     link = info.get("permalink_url") or ""
     if link.startswith("/"):            # 동영상(릴스)은 「/reel/…」처럼 앞부분 없이 온다
         link = "https://www.facebook.com" + link
-    return {"post_id": post_id, "permalink": link,
-            "timestamp": info.get("created_time"), "kind": p["kind"]}
+    record.update(permalink=link, timestamp=info.get("created_time"))
+    save("facebook", record)
+    return record
 
 
-def post_instagram(env, p):
-    api = Api(env)
-    uid = env.get("IG_USER_ID") or sys.exit("IG_USER_ID 가 없습니다. 먼저 whoami 를 실행하세요.")
-
+def ig_container(api, uid, p):
+    """올릴 내용을 인스타에 맡긴다. 아직 보이지 않으며, media_publish 를 불러야 올라간다."""
     if p["kind"] == "IMAGE":
         c = api.call("POST", f"{uid}/media", {"image_url": p["urls"][0], "caption": p["caption"]})
     elif p["kind"] == "REELS":
@@ -320,10 +361,28 @@ def post_instagram(env, p):
             "media_type": "CAROUSEL", "children": ",".join(children), "caption": p["caption"]})
 
     wait_ready(api, c["id"])
-    pub = api.call("POST", f"{uid}/media_publish", {"creation_id": c["id"]})
-    info = api.call("GET", pub["id"], {"fields": "permalink,timestamp"})
-    return {"media_id": pub["id"], "permalink": info.get("permalink"),
-            "timestamp": info.get("timestamp"), "kind": p["kind"]}
+    return c["id"]
+
+
+def post_instagram(env, p, record, save):
+    api = Api(env)
+    uid = env.get("IG_USER_ID") or sys.exit("IG_USER_ID 가 없습니다. 먼저 whoami 를 실행하세요.")
+
+    def find():
+        return find_posted(api, f"{uid}/media", "caption", p["caption"])
+
+    media_id = record.get("media_id") or find()
+    if media_id:
+        print("instagram 에는 이미 올라가 있어 나머지만 채웁니다.")
+    else:
+        creation = {"creation_id": ig_container(api, uid, p)}
+        media_id = publish_once(api, f"{uid}/media_publish", creation, find)["id"]
+    record = {"media_id": media_id, "permalink": None, "timestamp": None, "kind": p["kind"]}
+    save("instagram", record)           # 올라간 순간 기록한다 — 아래에서 끊겨도 다시 올리지 않게
+    info = api.call("GET", media_id, {"fields": "permalink,timestamp"})
+    record.update(permalink=info.get("permalink"), timestamp=info.get("timestamp"))
+    save("instagram", record)
+    return record
 
 
 def page_cover(env, image, dry_run, account=None):
@@ -382,4 +441,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ConnectionError as e:
+        sys.exit(f"인터넷 연결이 끊겨 멈췄습니다 — {e}\n같은 명령을 다시 실행하세요. 이미 올라간 곳에는 다시 올리지 않습니다.")

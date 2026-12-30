@@ -30,7 +30,9 @@ posts/2026-10-29-v0.9.12/
 - `python3 publish.py post posts/<폴더> --dry-run` 으로 먼저 확인하고, `--dry-run` 을 빼면 발행한다.
 - 인스타에 먼저 올리고, `FB_PAGE_ID` 가 있으면 같은 사진·캡션을 페이스북 페이지에도 올린다. 페이지 쪽 캐러셀은 사진만 묶인다.
 - **CastPad 는 계정이 따로다**: `post.json` 에 `"account": "castpad.app"` 을 넣으면 @castpad.app 과 거기 연결된 페이스북 CastPad 페이지에 올린다. 빼면 @layercue 와 LayerCue 페이지. 폴더 이름은 `posts/<날짜>-castpad-<slug>/` 로 구분한다. dry run 첫 줄에 계정과 페이지가 나오니 확인하고 올린다. 페이지 커버는 `page-cover <그림> --account castpad.app`.
-- 올린 곳마다 `published.json` 에 기록된다. 한쪽만 실패했으면 다시 실행할 때 남은 쪽만 올라간다.
+- 올라간 순간 `published.json` 에 곳마다 기록된다. 한쪽만 실패했거나 인터넷이 끊겨 멈췄으면 같은 명령을 다시 실행한다. 이미 올라간 곳은 건너뛰고, 올라갔는데 기록하지 못한 것은 최근 게시물 25개에서 같은 글을 찾아 기록만 채운다. 올리는 도중에 프로그램이 꺼졌으면 1~2분 뒤에 다시 실행한다(막 올린 영상은 목록에 늦게 보일 수 있다).
+- 같은 글을 일부러 한 번 더 올리려면 올라가 있는 게시물을 먼저 지우고 `published.json` 에서 그 칸을 뺀다.
+- `publish.py` 를 고치면 `python3 tools/test_publish.py` 로 확인한다. 가짜 서버로만 돌아 실제로 올라가지 않는다.
 - 24시간에 API 발행은 100건까지.
 
 ## 토큰 연장
